@@ -12,6 +12,10 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Generated / user-uploaded game bundles — never lint these.
+    "public/games/**",
+    "public/uploads/**",
+    "lib/generated/**",
   ]),
 ]);
 
