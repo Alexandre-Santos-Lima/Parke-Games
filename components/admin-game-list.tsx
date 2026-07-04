@@ -20,7 +20,7 @@ export function AdminGameList({ games }: { games: GameCardData[] }) {
   }
 
   return (
-    <ul className="divide-border/60 border-border/60 divide-y overflow-hidden rounded-xl border">
+    <ul className="glass divide-y divide-white/10 overflow-hidden rounded-2xl">
       {games.map((game) => (
         <GameRow key={game.id} game={game} />
       ))}
@@ -50,7 +50,7 @@ function GameRow({ game }: { game: GameCardData }) {
   }
 
   return (
-    <li className="bg-card hover:bg-muted/40 flex items-center gap-4 p-3 pr-4">
+    <li className="hover:bg-white/[0.03] flex items-center gap-4 p-3 pr-4 transition-colors">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={game.imageUrl}

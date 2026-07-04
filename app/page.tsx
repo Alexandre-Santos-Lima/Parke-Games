@@ -23,17 +23,23 @@ export default async function HomePage() {
     <>
       <SiteHeader />
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-10 sm:px-6">
-        <div className="mb-8">
-          <h1 className="text-3xl font-semibold tracking-tight">Games</h1>
-          <p className="text-muted-foreground mt-1">
-            Escolha um jogo e clique em Jogar — ele abre em uma nova aba.
+        <div className="mb-10 mt-4">
+          <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">
+            Jogue direto no{" "}
+            <span className="bg-gradient-to-r from-violet-400 via-fuchsia-400 to-sky-400 bg-clip-text text-transparent">
+              navegador
+            </span>
+          </h1>
+          <p className="text-muted-foreground mt-3 max-w-xl text-base">
+            Uma coleção de games em Pygame, microStudio, MakeCode e mais.
+            Escolha um e clique em Jogar — abre em uma nova aba.
           </p>
         </div>
 
         {games.length === 0 ? (
-          <div className="border-border/60 flex flex-col items-center justify-center gap-3 rounded-xl border border-dashed py-24 text-center">
-            <div className="bg-muted grid size-14 place-items-center rounded-full">
-              <Gamepad2 className="text-muted-foreground size-7" />
+          <div className="glass flex flex-col items-center justify-center gap-3 rounded-2xl py-24 text-center">
+            <div className="bg-primary/15 text-primary grid size-14 place-items-center rounded-full ring-1 ring-white/10">
+              <Gamepad2 className="size-7" />
             </div>
             <p className="text-muted-foreground">
               Nenhum jogo ainda. Adicione o primeiro no painel de{" "}

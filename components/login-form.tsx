@@ -41,7 +41,7 @@ export function LoginForm() {
   }
 
   return (
-    <Card className="w-full max-w-sm">
+    <Card className="glass-strong w-full max-w-sm border-0">
       <CardHeader>
         <CardTitle>Entrar</CardTitle>
         <CardDescription>Acesse o painel de administração.</CardDescription>

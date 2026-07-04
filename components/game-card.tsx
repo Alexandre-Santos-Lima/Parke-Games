@@ -16,7 +16,7 @@ export type GameCardData = {
 
 export function GameCard({ game }: { game: GameCardData }) {
   return (
-    <Card className="group overflow-hidden pt-0 transition-all duration-200 hover:-translate-y-1 hover:shadow-lg">
+    <Card className="glass glass-hover group overflow-hidden border-0 pt-0 transition-transform duration-200 hover:-translate-y-1">
       <div className="bg-muted relative aspect-video overflow-hidden">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img

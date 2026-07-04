@@ -85,7 +85,7 @@ export function AddGameDialog() {
         <Plus className="size-4" />
         Adicionar Game
       </DialogTrigger>
-      <DialogContent className="max-h-[90vh] gap-0 overflow-y-auto sm:max-w-2xl">
+      <DialogContent className="glass-strong max-h-[90vh] gap-0 overflow-y-auto border-0 sm:max-w-2xl">
         <DialogHeader>
           <DialogTitle>Adicionar Game</DialogTitle>
           <DialogDescription>

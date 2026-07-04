@@ -1,5 +1,6 @@
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
+import { admin } from "better-auth/plugins";
 import { nextCookies } from "better-auth/next-js";
 import { prisma } from "@/lib/db";
 
@@ -20,6 +21,8 @@ export const auth = betterAuth({
     cookieCache: { enabled: true, maxAge: 5 * 60 },
   },
   plugins: [
+    // Every account is an admin (multi-user access to the panel).
+    admin({ defaultRole: "admin", adminRoles: ["admin"] }),
     nextCookies(), // MUST be last
   ],
 });
