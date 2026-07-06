@@ -81,7 +81,7 @@ export function AddGameDialog() {
         if (!v) reset();
       }}
     >
-      <DialogTrigger render={<Button />}>
+      <DialogTrigger render={<Button className="w-full sm:w-auto" />}>
         <Plus className="size-4" />
         Adicionar Game
       </DialogTrigger>
@@ -132,11 +132,12 @@ export function AddGameDialog() {
               </TabsTrigger>
               <TabsTrigger value="html5" className="flex-1">
                 <FileArchive className="size-4" />
-                HTML5 (zip)
+                HTML5<span className="hidden sm:inline">&nbsp;(zip)</span>
               </TabsTrigger>
               <TabsTrigger value="embed" className="flex-1">
                 <Globe className="size-4" />
-                MakeCode / URL
+                <span className="sm:hidden">URL</span>
+                <span className="hidden sm:inline">MakeCode / URL</span>
               </TabsTrigger>
             </TabsList>
 

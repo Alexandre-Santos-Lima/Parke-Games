@@ -20,3 +20,868 @@ $ next dev -p 3005
  GET /admin 200 in 2.6s (next.js: 2.5s, proxy.ts: 16ms, application-code: 165ms)
  GET /admin 200 in 168ms (next.js: 13ms, proxy.ts: 18ms, application-code: 138ms)
  GET / 200 in 96ms (next.js: 13ms, application-code: 83ms)
+ GET / 200 in 32ms (next.js: 13ms, application-code: 20ms)
+ GET / 200 in 511ms (next.js: 5ms, application-code: 507ms)
+ GET / 200 in 104ms (next.js: 5ms, application-code: 99ms)
+ GET / 200 in 2.2s (next.js: 27ms, application-code: 2.2s)
+✓ Compiled in 306ms
+✓ Compiled in 246ms
+ GET / 200 in 905ms (next.js: 382ms, application-code: 523ms)
+ GET / 200 in 310ms (next.js: 11ms, application-code: 299ms)
+ GET / 200 in 245ms (next.js: 14ms, application-code: 231ms)
+ GET / 200 in 78ms (next.js: 5ms, application-code: 73ms)
+✓ Compiled in 195ms
+ GET / 200 in 455ms (next.js: 207ms, application-code: 248ms)
+ GET / 200 in 162ms (next.js: 16ms, application-code: 145ms)
+✓ Compiled in 210ms
+ GET / 200 in 396ms (next.js: 159ms, application-code: 237ms)
+ GET / 200 in 396ms (next.js: 232ms, application-code: 164ms)
+ GET / 200 in 120ms (next.js: 7ms, application-code: 113ms)
+ GET / 200 in 53ms (next.js: 4ms, application-code: 49ms)
+✓ Compiled in 169ms
+ GET / 200 in 370ms (next.js: 163ms, application-code: 207ms)
+ GET / 200 in 131ms (next.js: 8ms, application-code: 124ms)
+ GET / 200 in 348ms (next.js: 159ms, application-code: 189ms)
+ GET / 200 in 61ms (next.js: 9ms, application-code: 53ms)
+✓ Compiled in 194ms
+ GET / 200 in 639ms (next.js: 165ms, application-code: 474ms)
+ GET / 200 in 642ms (next.js: 105ms, application-code: 537ms)
+ GET / 200 in 442ms (next.js: 6ms, application-code: 436ms)
+ GET / 200 in 430ms (next.js: 73ms, application-code: 358ms)
+ GET / 200 in 433ms (next.js: 17ms, application-code: 416ms)
+ GET / 200 in 431ms (next.js: 101ms, application-code: 331ms)
+ GET / 200 in 308ms (next.js: 10ms, application-code: 299ms)
+ GET / 200 in 60ms (next.js: 7ms, application-code: 54ms)
+ GET / 200 in 82ms (next.js: 4ms, application-code: 78ms)
+ GET / 200 in 75ms (next.js: 9ms, application-code: 66ms)
+ GET / 200 in 56ms (next.js: 6ms, application-code: 50ms)
+ GET / 200 in 49ms (next.js: 4ms, application-code: 45ms)
+ GET / 200 in 434ms (next.js: 222ms, application-code: 212ms)
+ GET / 200 in 128ms (next.js: 7ms, application-code: 121ms)
+✓ Compiled in 108ms
+ GET / 200 in 944ms (next.js: 261ms, application-code: 682ms)
+ GET / 200 in 464ms (next.js: 6ms, application-code: 458ms)
+ GET / 200 in 465ms (next.js: 36ms, application-code: 429ms)
+ GET / 200 in 365ms (next.js: 53ms, application-code: 312ms)
+ GET / 200 in 414ms (next.js: 10ms, application-code: 403ms)
+ GET / 200 in 449ms (next.js: 86ms, application-code: 363ms)
+ GET / 200 in 450ms (next.js: 118ms, application-code: 332ms)
+ GET / 200 in 93ms (next.js: 11ms, application-code: 82ms)
+ GET / 200 in 84ms (next.js: 6ms, application-code: 78ms)
+ GET / 200 in 52ms (next.js: 6ms, application-code: 46ms)
+ GET / 200 in 53ms (next.js: 6ms, application-code: 47ms)
+ GET / 200 in 54ms (next.js: 5ms, application-code: 49ms)
+✓ Compiled in 176ms
+ GET / 200 in 490ms (next.js: 302ms, application-code: 188ms)
+ GET / 200 in 145ms (next.js: 34ms, application-code: 111ms)
+ GET / 200 in 147ms (next.js: 6ms, application-code: 141ms)
+ GET / 200 in 78ms (next.js: 5ms, application-code: 73ms)
+ GET / 200 in 171ms (next.js: 4ms, application-code: 167ms)
+ GET /login 200 in 495ms (next.js: 221ms, application-code: 274ms)
+ GET / 200 in 111ms (next.js: 6ms, application-code: 105ms)
+ GET / 200 in 81ms (next.js: 4ms, application-code: 78ms)
+ GET / 200 in 125ms (next.js: 7ms, application-code: 117ms)
+✓ Compiled in 358ms
+✓ Compiled in 145ms
+ GET / 200 in 733ms (next.js: 196ms, application-code: 537ms)
+ GET / 200 in 451ms (next.js: 34ms, application-code: 417ms)
+ GET / 200 in 453ms (next.js: 7ms, application-code: 446ms)
+ GET / 200 in 461ms (next.js: 62ms, application-code: 399ms)
+ GET / 200 in 464ms (next.js: 13ms, application-code: 451ms)
+ GET / 200 in 101ms (next.js: 6ms, application-code: 94ms)
+ GET / 200 in 97ms (next.js: 8ms, application-code: 90ms)
+ GET / 200 in 65ms (next.js: 4ms, application-code: 61ms)
+✓ Compiled in 642ms
+ GET / 200 in 147ms (next.js: 109ms, application-code: 38ms)
+ GET / 200 in 818ms (next.js: 135ms, application-code: 683ms)
+ GET / 200 in 153ms (next.js: 75ms, application-code: 77ms)
+ GET / 200 in 292ms (next.js: 59ms, application-code: 233ms)
+ GET / 200 in 160ms (next.js: 33ms, application-code: 127ms)
+ GET / 200 in 931ms (next.js: 207ms, application-code: 723ms)
+ GET / 200 in 696ms (next.js: 110ms, application-code: 586ms)
+ GET / 200 in 92ms (next.js: 4ms, application-code: 88ms)
+ GET /login 200 in 430ms (next.js: 189ms, application-code: 241ms)
+✓ Compiled in 338ms
+prisma:error 
+Invalid `__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$db$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["prisma"].game.findMany()` invocation in
+C:\Users\arcan\OneDrive\Documentos\Setup-Meu\Desenvolvimento Web\runner\.next\dev\server\chunks\ssr\[root-of-the-server]__0xnz7t1._.js:878:146
+
+  875 ;
+  876 const dynamic = "force-dynamic";
+  877 async function HomePage() {
+→ 878     const games = await __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$db$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["prisma"].game.findMany(
+
+⨯ Error [PrismaClientKnownRequestError]: 
+Invalid `{imported module ./lib/db.ts}["prisma"].game.findMany()` invocation in
+C:\Users\arcan\OneDrive\Documentos\Setup-Meu\Desenvolvimento Web\runner\.next\dev\server\chunks\ssr\[root-of-the-server]__0xnz7t1._.js:878:146
+
+  875 ;
+  876 const dynamic = "force-dynamic";
+  877 async function HomePage() {
+→ 878     const games = await {imported module ./lib/db.ts}["prisma"].game.findMany(
+
+    at <unknown> (app\page.tsx:9:35)
+    at async HomePage (app\page.tsx:9:17)
+   7 |
+   8 | export default async function HomePage() {
+>  9 |   const games = await prisma.game.findMany({
+     |                                   ^
+  10 |     orderBy: { createdAt: "desc" },
+  11 |     select: {
+  12 |       id: true, {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Game' },
+  clientVersion: '7.8.0',
+  digest: '2862314894'
+}
+prisma:error 
+Invalid `__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$db$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["prisma"].game.findMany()` invocation in
+C:\Users\arcan\OneDrive\Documentos\Setup-Meu\Desenvolvimento Web\runner\.next\dev\server\chunks\ssr\[root-of-the-server]__0xnz7t1._.js:878:146
+
+  875 ;
+  876 const dynamic = "force-dynamic";
+  877 async function HomePage() {
+→ 878     const games = await __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$db$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["prisma"].game.findMany(
+
+prisma:error 
+Invalid `__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$db$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["prisma"].game.findMany()` invocation in
+C:\Users\arcan\OneDrive\Documentos\Setup-Meu\Desenvolvimento Web\runner\.next\dev\server\chunks\ssr\[root-of-the-server]__0xnz7t1._.js:878:146
+
+  875 ;
+  876 const dynamic = "force-dynamic";
+  877 async function HomePage() {
+→ 878     const games = await __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$db$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["prisma"].game.findMany(
+
+⨯ Error [PrismaClientKnownRequestError]: 
+Invalid `{imported module ./lib/db.ts}["prisma"].game.findMany()` invocation in
+C:\Users\arcan\OneDrive\Documentos\Setup-Meu\Desenvolvimento Web\runner\.next\dev\server\chunks\ssr\[root-of-the-server]__0xnz7t1._.js:878:146
+
+  875 ;
+  876 const dynamic = "force-dynamic";
+  877 async function HomePage() {
+→ 878     const games = await {imported module ./lib/db.ts}["prisma"].game.findMany(
+
+    at <unknown> (app\page.tsx:9:35)
+    at async HomePage (app\page.tsx:9:17)
+   7 |
+   8 | export default async function HomePage() {
+>  9 |   const games = await prisma.game.findMany({
+     |                                   ^
+  10 |     orderBy: { createdAt: "desc" },
+  11 |     select: {
+  12 |       id: true, {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Game' },
+  clientVersion: '7.8.0',
+  digest: '2862314894'
+}
+⨯ Error [PrismaClientKnownRequestError]: 
+Invalid `{imported module ./lib/db.ts}["prisma"].game.findMany()` invocation in
+C:\Users\arcan\OneDrive\Documentos\Setup-Meu\Desenvolvimento Web\runner\.next\dev\server\chunks\ssr\[root-of-the-server]__0xnz7t1._.js:878:146
+
+  875 ;
+  876 const dynamic = "force-dynamic";
+  877 async function HomePage() {
+→ 878     const games = await {imported module ./lib/db.ts}["prisma"].game.findMany(
+
+    at <unknown> (app\page.tsx:9:35)
+    at async HomePage (app\page.tsx:9:17)
+   7 |
+   8 | export default async function HomePage() {
+>  9 |   const games = await prisma.game.findMany({
+     |                                   ^
+  10 |     orderBy: { createdAt: "desc" },
+  11 |     select: {
+  12 |       id: true, {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Game' },
+  clientVersion: '7.8.0',
+  digest: '2862314894'
+}
+prisma:error 
+Invalid `__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$db$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["prisma"].game.findMany()` invocation in
+C:\Users\arcan\OneDrive\Documentos\Setup-Meu\Desenvolvimento Web\runner\.next\dev\server\chunks\ssr\[root-of-the-server]__0xnz7t1._.js:878:146
+
+  875 ;
+  876 const dynamic = "force-dynamic";
+  877 async function HomePage() {
+→ 878     const games = await __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$db$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["prisma"].game.findMany(
+
+prisma:error 
+Invalid `__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$db$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["prisma"].game.findMany()` invocation in
+C:\Users\arcan\OneDrive\Documentos\Setup-Meu\Desenvolvimento Web\runner\.next\dev\server\chunks\ssr\[root-of-the-server]__0xnz7t1._.js:878:146
+
+  875 ;
+  876 const dynamic = "force-dynamic";
+  877 async function HomePage() {
+→ 878     const games = await __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$db$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["prisma"].game.findMany(
+
+prisma:error 
+Invalid `__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$db$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["prisma"].game.findMany()` invocation in
+C:\Users\arcan\OneDrive\Documentos\Setup-Meu\Desenvolvimento Web\runner\.next\dev\server\chunks\ssr\[root-of-the-server]__0xnz7t1._.js:878:146
+
+  875 ;
+  876 const dynamic = "force-dynamic";
+  877 async function HomePage() {
+→ 878     const games = await __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$db$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["prisma"].game.findMany(
+
+prisma:error 
+Invalid `__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$db$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["prisma"].game.findMany()` invocation in
+C:\Users\arcan\OneDrive\Documentos\Setup-Meu\Desenvolvimento Web\runner\.next\dev\server\chunks\ssr\[root-of-the-server]__0xnz7t1._.js:878:146
+
+  875 ;
+  876 const dynamic = "force-dynamic";
+  877 async function HomePage() {
+→ 878     const games = await __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$db$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["prisma"].game.findMany(
+
+⨯ Error [PrismaClientKnownRequestError]: 
+Invalid `{imported module ./lib/db.ts}["prisma"].game.findMany()` invocation in
+C:\Users\arcan\OneDrive\Documentos\Setup-Meu\Desenvolvimento Web\runner\.next\dev\server\chunks\ssr\[root-of-the-server]__0xnz7t1._.js:878:146
+
+  875 ;
+  876 const dynamic = "force-dynamic";
+  877 async function HomePage() {
+→ 878     const games = await {imported module ./lib/db.ts}["prisma"].game.findMany(
+
+    at <unknown> (app\page.tsx:9:35)
+    at async HomePage (app\page.tsx:9:17)
+   7 |
+   8 | export default async function HomePage() {
+>  9 |   const games = await prisma.game.findMany({
+     |                                   ^
+  10 |     orderBy: { createdAt: "desc" },
+  11 |     select: {
+  12 |       id: true, {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Game' },
+  clientVersion: '7.8.0',
+  digest: '2862314894'
+}
+⨯ Error [PrismaClientKnownRequestError]: 
+Invalid `{imported module ./lib/db.ts}["prisma"].game.findMany()` invocation in
+C:\Users\arcan\OneDrive\Documentos\Setup-Meu\Desenvolvimento Web\runner\.next\dev\server\chunks\ssr\[root-of-the-server]__0xnz7t1._.js:878:146
+
+  875 ;
+  876 const dynamic = "force-dynamic";
+  877 async function HomePage() {
+→ 878     const games = await {imported module ./lib/db.ts}["prisma"].game.findMany(
+
+    at <unknown> (app\page.tsx:9:35)
+    at async HomePage (app\page.tsx:9:17)
+   7 |
+   8 | export default async function HomePage() {
+>  9 |   const games = await prisma.game.findMany({
+     |                                   ^
+  10 |     orderBy: { createdAt: "desc" },
+  11 |     select: {
+  12 |       id: true, {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Game' },
+  clientVersion: '7.8.0',
+  digest: '2862314894'
+}
+⨯ Error [PrismaClientKnownRequestError]: 
+Invalid `{imported module ./lib/db.ts}["prisma"].game.findMany()` invocation in
+C:\Users\arcan\OneDrive\Documentos\Setup-Meu\Desenvolvimento Web\runner\.next\dev\server\chunks\ssr\[root-of-the-server]__0xnz7t1._.js:878:146
+
+  875 ;
+  876 const dynamic = "force-dynamic";
+  877 async function HomePage() {
+→ 878     const games = await {imported module ./lib/db.ts}["prisma"].game.findMany(
+
+    at <unknown> (app\page.tsx:9:35)
+    at async HomePage (app\page.tsx:9:17)
+   7 |
+   8 | export default async function HomePage() {
+>  9 |   const games = await prisma.game.findMany({
+     |                                   ^
+  10 |     orderBy: { createdAt: "desc" },
+  11 |     select: {
+  12 |       id: true, {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Game' },
+  clientVersion: '7.8.0',
+  digest: '2862314894'
+}
+⨯ Error [PrismaClientKnownRequestError]: 
+Invalid `{imported module ./lib/db.ts}["prisma"].game.findMany()` invocation in
+C:\Users\arcan\OneDrive\Documentos\Setup-Meu\Desenvolvimento Web\runner\.next\dev\server\chunks\ssr\[root-of-the-server]__0xnz7t1._.js:878:146
+
+  875 ;
+  876 const dynamic = "force-dynamic";
+  877 async function HomePage() {
+→ 878     const games = await {imported module ./lib/db.ts}["prisma"].game.findMany(
+
+    at <unknown> (app\page.tsx:9:35)
+    at async HomePage (app\page.tsx:9:17)
+   7 |
+   8 | export default async function HomePage() {
+>  9 |   const games = await prisma.game.findMany({
+     |                                   ^
+  10 |     orderBy: { createdAt: "desc" },
+  11 |     select: {
+  12 |       id: true, {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Game' },
+  clientVersion: '7.8.0',
+  digest: '2862314894'
+}
+ GET / 200 in 1322ms (next.js: 305ms, application-code: 1017ms)
+ GET / 200 in 878ms (next.js: 179ms, application-code: 698ms)
+ GET / 200 in 880ms (next.js: 150ms, application-code: 730ms)
+ GET / 200 in 670ms (next.js: 118ms, application-code: 552ms)
+ GET / 200 in 669ms (next.js: 157ms, application-code: 513ms)
+ GET / 200 in 669ms (next.js: 186ms, application-code: 484ms)
+ GET / 200 in 670ms (next.js: 211ms, application-code: 458ms)
+prisma:error 
+Invalid `__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$db$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["prisma"].game.findMany()` invocation in
+C:\Users\arcan\OneDrive\Documentos\Setup-Meu\Desenvolvimento Web\runner\.next\dev\server\chunks\ssr\[root-of-the-server]__0xnz7t1._.js:878:146
+
+  875 ;
+  876 const dynamic = "force-dynamic";
+  877 async function HomePage() {
+→ 878     const games = await __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$db$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["prisma"].game.findMany(
+
+⨯ Error [PrismaClientKnownRequestError]: 
+Invalid `{imported module ./lib/db.ts}["prisma"].game.findMany()` invocation in
+C:\Users\arcan\OneDrive\Documentos\Setup-Meu\Desenvolvimento Web\runner\.next\dev\server\chunks\ssr\[root-of-the-server]__0xnz7t1._.js:878:146
+
+  875 ;
+  876 const dynamic = "force-dynamic";
+  877 async function HomePage() {
+→ 878     const games = await {imported module ./lib/db.ts}["prisma"].game.findMany(
+
+    at <unknown> (app\page.tsx:9:35)
+    at async HomePage (app\page.tsx:9:17)
+   7 |
+   8 | export default async function HomePage() {
+>  9 |   const games = await prisma.game.findMany({
+     |                                   ^
+  10 |     orderBy: { createdAt: "desc" },
+  11 |     select: {
+  12 |       id: true, {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Game' },
+  clientVersion: '7.8.0',
+  digest: '2862314894'
+}
+ GET / 200 in 136ms (next.js: 9ms, application-code: 127ms)
+prisma:error 
+Invalid `__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$db$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["prisma"].game.findMany()` invocation in
+C:\Users\arcan\OneDrive\Documentos\Setup-Meu\Desenvolvimento Web\runner\.next\dev\server\chunks\ssr\[root-of-the-server]__0xnz7t1._.js:878:146
+
+  875 ;
+  876 const dynamic = "force-dynamic";
+  877 async function HomePage() {
+→ 878     const games = await __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$db$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["prisma"].game.findMany(
+
+⨯ Error [PrismaClientKnownRequestError]: 
+Invalid `{imported module ./lib/db.ts}["prisma"].game.findMany()` invocation in
+C:\Users\arcan\OneDrive\Documentos\Setup-Meu\Desenvolvimento Web\runner\.next\dev\server\chunks\ssr\[root-of-the-server]__0xnz7t1._.js:878:146
+
+  875 ;
+  876 const dynamic = "force-dynamic";
+  877 async function HomePage() {
+→ 878     const games = await {imported module ./lib/db.ts}["prisma"].game.findMany(
+
+    at <unknown> (app\page.tsx:9:35)
+    at async HomePage (app\page.tsx:9:17)
+   7 |
+   8 | export default async function HomePage() {
+>  9 |   const games = await prisma.game.findMany({
+     |                                   ^
+  10 |     orderBy: { createdAt: "desc" },
+  11 |     select: {
+  12 |       id: true, {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Game' },
+  clientVersion: '7.8.0',
+  digest: '2862314894'
+}
+ GET / 200 in 101ms (next.js: 5ms, application-code: 96ms)
+prisma:error 
+Invalid `__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$db$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["prisma"].game.findMany()` invocation in
+C:\Users\arcan\OneDrive\Documentos\Setup-Meu\Desenvolvimento Web\runner\.next\dev\server\chunks\ssr\[root-of-the-server]__0xnz7t1._.js:878:146
+
+  875 ;
+  876 const dynamic = "force-dynamic";
+  877 async function HomePage() {
+→ 878     const games = await __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$db$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["prisma"].game.findMany(
+
+⨯ Error [PrismaClientKnownRequestError]: 
+Invalid `{imported module ./lib/db.ts}["prisma"].game.findMany()` invocation in
+C:\Users\arcan\OneDrive\Documentos\Setup-Meu\Desenvolvimento Web\runner\.next\dev\server\chunks\ssr\[root-of-the-server]__0xnz7t1._.js:878:146
+
+  875 ;
+  876 const dynamic = "force-dynamic";
+  877 async function HomePage() {
+→ 878     const games = await {imported module ./lib/db.ts}["prisma"].game.findMany(
+
+    at <unknown> (app\page.tsx:9:35)
+    at async HomePage (app\page.tsx:9:17)
+   7 |
+   8 | export default async function HomePage() {
+>  9 |   const games = await prisma.game.findMany({
+     |                                   ^
+  10 |     orderBy: { createdAt: "desc" },
+  11 |     select: {
+  12 |       id: true, {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Game' },
+  clientVersion: '7.8.0',
+  digest: '2862314894'
+}
+ GET / 200 in 124ms (next.js: 6ms, application-code: 118ms)
+prisma:error 
+Invalid `__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$db$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["prisma"].game.findMany()` invocation in
+C:\Users\arcan\OneDrive\Documentos\Setup-Meu\Desenvolvimento Web\runner\.next\dev\server\chunks\ssr\[root-of-the-server]__0xnz7t1._.js:878:146
+
+  875 ;
+  876 const dynamic = "force-dynamic";
+  877 async function HomePage() {
+→ 878     const games = await __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$db$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["prisma"].game.findMany(
+
+⨯ Error [PrismaClientKnownRequestError]: 
+Invalid `{imported module ./lib/db.ts}["prisma"].game.findMany()` invocation in
+C:\Users\arcan\OneDrive\Documentos\Setup-Meu\Desenvolvimento Web\runner\.next\dev\server\chunks\ssr\[root-of-the-server]__0xnz7t1._.js:878:146
+
+  875 ;
+  876 const dynamic = "force-dynamic";
+  877 async function HomePage() {
+→ 878     const games = await {imported module ./lib/db.ts}["prisma"].game.findMany(
+
+    at <unknown> (app\page.tsx:9:35)
+    at async HomePage (app\page.tsx:9:17)
+   7 |
+   8 | export default async function HomePage() {
+>  9 |   const games = await prisma.game.findMany({
+     |                                   ^
+  10 |     orderBy: { createdAt: "desc" },
+  11 |     select: {
+  12 |       id: true, {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Game' },
+  clientVersion: '7.8.0',
+  digest: '2862314894'
+}
+ GET / 200 in 147ms (next.js: 8ms, application-code: 139ms)
+prisma:error 
+Invalid `__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$db$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["prisma"].game.findMany()` invocation in
+C:\Users\arcan\OneDrive\Documentos\Setup-Meu\Desenvolvimento Web\runner\.next\dev\server\chunks\ssr\[root-of-the-server]__0xnz7t1._.js:878:146
+
+  875 ;
+  876 const dynamic = "force-dynamic";
+  877 async function HomePage() {
+→ 878     const games = await __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$db$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["prisma"].game.findMany(
+
+⨯ Error [PrismaClientKnownRequestError]: 
+Invalid `{imported module ./lib/db.ts}["prisma"].game.findMany()` invocation in
+C:\Users\arcan\OneDrive\Documentos\Setup-Meu\Desenvolvimento Web\runner\.next\dev\server\chunks\ssr\[root-of-the-server]__0xnz7t1._.js:878:146
+
+  875 ;
+  876 const dynamic = "force-dynamic";
+  877 async function HomePage() {
+→ 878     const games = await {imported module ./lib/db.ts}["prisma"].game.findMany(
+
+    at <unknown> (app\page.tsx:9:35)
+    at async HomePage (app\page.tsx:9:17)
+   7 |
+   8 | export default async function HomePage() {
+>  9 |   const games = await prisma.game.findMany({
+     |                                   ^
+  10 |     orderBy: { createdAt: "desc" },
+  11 |     select: {
+  12 |       id: true, {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Game' },
+  clientVersion: '7.8.0',
+  digest: '2862314894'
+}
+ GET / 200 in 80ms (next.js: 6ms, application-code: 74ms)
+✓ Compiled in 295ms
+prisma:error 
+Invalid `__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$db$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["prisma"].game.findMany()` invocation in
+C:\Users\arcan\OneDrive\Documentos\Setup-Meu\Desenvolvimento Web\runner\.next\dev\server\chunks\ssr\[root-of-the-server]__0xnz7t1._.js:878:146
+
+  875 ;
+  876 const dynamic = "force-dynamic";
+  877 async function HomePage() {
+→ 878     const games = await __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$db$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["prisma"].game.findMany(
+
+⨯ Error [PrismaClientKnownRequestError]: 
+Invalid `{imported module ./lib/db.ts}["prisma"].game.findMany()` invocation in
+C:\Users\arcan\OneDrive\Documentos\Setup-Meu\Desenvolvimento Web\runner\.next\dev\server\chunks\ssr\[root-of-the-server]__0xnz7t1._.js:878:146
+
+  875 ;
+  876 const dynamic = "force-dynamic";
+  877 async function HomePage() {
+→ 878     const games = await {imported module ./lib/db.ts}["prisma"].game.findMany(
+
+    at <unknown> (app\page.tsx:9:35)
+    at async HomePage (app\page.tsx:9:17)
+   7 |
+   8 | export default async function HomePage() {
+>  9 |   const games = await prisma.game.findMany({
+     |                                   ^
+  10 |     orderBy: { createdAt: "desc" },
+  11 |     select: {
+  12 |       id: true, {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Game' },
+  clientVersion: '7.8.0',
+  digest: '2862314894'
+}
+prisma:error 
+Invalid `__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$db$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["prisma"].game.findMany()` invocation in
+C:\Users\arcan\OneDrive\Documentos\Setup-Meu\Desenvolvimento Web\runner\.next\dev\server\chunks\ssr\[root-of-the-server]__0xnz7t1._.js:878:146
+
+  875 ;
+  876 const dynamic = "force-dynamic";
+  877 async function HomePage() {
+→ 878     const games = await __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$db$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["prisma"].game.findMany(
+
+⨯ Error [PrismaClientKnownRequestError]: 
+Invalid `{imported module ./lib/db.ts}["prisma"].game.findMany()` invocation in
+C:\Users\arcan\OneDrive\Documentos\Setup-Meu\Desenvolvimento Web\runner\.next\dev\server\chunks\ssr\[root-of-the-server]__0xnz7t1._.js:878:146
+
+  875 ;
+  876 const dynamic = "force-dynamic";
+  877 async function HomePage() {
+→ 878     const games = await {imported module ./lib/db.ts}["prisma"].game.findMany(
+
+    at <unknown> (app\page.tsx:9:35)
+    at async HomePage (app\page.tsx:9:17)
+   7 |
+   8 | export default async function HomePage() {
+>  9 |   const games = await prisma.game.findMany({
+     |                                   ^
+  10 |     orderBy: { createdAt: "desc" },
+  11 |     select: {
+  12 |       id: true, {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Game' },
+  clientVersion: '7.8.0',
+  digest: '2862314894'
+}
+ GET / 500 in 1423ms (next.js: 635ms, application-code: 788ms)
+ GET / 500 in 456ms (next.js: 145ms, application-code: 311ms)
+[browser] Uncaught PrismaClientKnownRequestError: 
+Invalid `__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$db$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["prisma"].game.findMany()` invocation in
+C:\Users\arcan\OneDrive\Documentos\Setup-Meu\Desenvolvimento Web\runner\.next\dev\server\chunks\ssr\[root-of-the-server]__0xnz7t1._.js:878:146
+
+  875 ;
+  876 const dynamic = "force-dynamic";
+  877 async function HomePage() {
+→ 878     const games = await __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$db$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["prisma"].game.findMany(
+
+    at HomePage (app\page.tsx:9:17)
+    at resolveErrorDev (file://C:/Users/arcan/OneDrive/Documentos/Setup-Meu/Desenvolvimento Web/runner/.next/dev/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-6._.js:1919:120)
+    at processFullStringRow (file://C:/Users/arcan/OneDrive/Documentos/Setup-Meu/Desenvolvimento Web/runner/.next/dev/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-6._.js:2434:44)
+    at processFullBinaryRow (file://C:/Users/arcan/OneDrive/Documentos/Setup-Meu/Desenvolvimento Web/runner/.next/dev/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-6._.js:2393:29)
+    at processBinaryChunk (file://C:/Users/arcan/OneDrive/Documentos/Setup-Meu/Desenvolvimento Web/runner/.next/dev/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-6._.js:2502:221)
+    at progress (file://C:/Users/arcan/OneDrive/Documentos/Setup-Meu/Desenvolvimento Web/runner/.next/dev/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-6._.js:2689:31)
+   7 |
+   8 | export default async function HomePage() {
+>  9 |   const games = await prisma.game.findMany({
+     |                 ^
+  10 |     orderBy: { createdAt: "desc" },
+  11 |     select: {
+  12 |       id: true,
+prisma:error 
+Invalid `__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$db$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["prisma"].game.findMany()` invocation in
+C:\Users\arcan\OneDrive\Documentos\Setup-Meu\Desenvolvimento Web\runner\.next\dev\server\chunks\ssr\[root-of-the-server]__0xnz7t1._.js:878:146
+
+  875 ;
+  876 const dynamic = "force-dynamic";
+  877 async function HomePage() {
+→ 878     const games = await __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$db$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["prisma"].game.findMany(
+
+⨯ Error [PrismaClientKnownRequestError]: 
+Invalid `{imported module ./lib/db.ts}["prisma"].game.findMany()` invocation in
+C:\Users\arcan\OneDrive\Documentos\Setup-Meu\Desenvolvimento Web\runner\.next\dev\server\chunks\ssr\[root-of-the-server]__0xnz7t1._.js:878:146
+
+  875 ;
+  876 const dynamic = "force-dynamic";
+  877 async function HomePage() {
+→ 878     const games = await {imported module ./lib/db.ts}["prisma"].game.findMany(
+
+    at <unknown> (app\page.tsx:9:35)
+    at async HomePage (app\page.tsx:9:17)
+   7 |
+   8 | export default async function HomePage() {
+>  9 |   const games = await prisma.game.findMany({
+     |                                   ^
+  10 |     orderBy: { createdAt: "desc" },
+  11 |     select: {
+  12 |       id: true, {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Game' },
+  clientVersion: '7.8.0',
+  digest: '2862314894'
+}
+prisma:error 
+Invalid `__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$db$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["prisma"].game.findMany()` invocation in
+C:\Users\arcan\OneDrive\Documentos\Setup-Meu\Desenvolvimento Web\runner\.next\dev\server\chunks\ssr\[root-of-the-server]__0xnz7t1._.js:878:146
+
+  875 ;
+  876 const dynamic = "force-dynamic";
+  877 async function HomePage() {
+→ 878     const games = await __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$db$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["prisma"].game.findMany(
+
+⨯ Error [PrismaClientKnownRequestError]: 
+Invalid `{imported module ./lib/db.ts}["prisma"].game.findMany()` invocation in
+C:\Users\arcan\OneDrive\Documentos\Setup-Meu\Desenvolvimento Web\runner\.next\dev\server\chunks\ssr\[root-of-the-server]__0xnz7t1._.js:878:146
+
+  875 ;
+  876 const dynamic = "force-dynamic";
+  877 async function HomePage() {
+→ 878     const games = await {imported module ./lib/db.ts}["prisma"].game.findMany(
+
+    at <unknown> (app\page.tsx:9:35)
+    at async HomePage (app\page.tsx:9:17)
+   7 |
+   8 | export default async function HomePage() {
+>  9 |   const games = await prisma.game.findMany({
+     |                                   ^
+  10 |     orderBy: { createdAt: "desc" },
+  11 |     select: {
+  12 |       id: true, {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Game' },
+  clientVersion: '7.8.0',
+  digest: '2862314894'
+}
+ GET / 500 in 1251ms (next.js: 259ms, application-code: 992ms)
+ GET / 500 in 582ms (next.js: 146ms, application-code: 436ms)
+[browser] Uncaught PrismaClientKnownRequestError: 
+Invalid `__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$db$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["prisma"].game.findMany()` invocation in
+C:\Users\arcan\OneDrive\Documentos\Setup-Meu\Desenvolvimento Web\runner\.next\dev\server\chunks\ssr\[root-of-the-server]__0xnz7t1._.js:878:146
+
+  875 ;
+  876 const dynamic = "force-dynamic";
+  877 async function HomePage() {
+→ 878     const games = await __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$db$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["prisma"].game.findMany(
+
+    at HomePage (app\page.tsx:9:17)
+    at resolveErrorDev (file://C:/Users/arcan/OneDrive/Documentos/Setup-Meu/Desenvolvimento Web/runner/.next/dev/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-6._.js:1919:120)
+    at processFullStringRow (file://C:/Users/arcan/OneDrive/Documentos/Setup-Meu/Desenvolvimento Web/runner/.next/dev/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-6._.js:2434:44)
+    at processFullBinaryRow (file://C:/Users/arcan/OneDrive/Documentos/Setup-Meu/Desenvolvimento Web/runner/.next/dev/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-6._.js:2393:29)
+    at processBinaryChunk (file://C:/Users/arcan/OneDrive/Documentos/Setup-Meu/Desenvolvimento Web/runner/.next/dev/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-6._.js:2502:221)
+    at progress (file://C:/Users/arcan/OneDrive/Documentos/Setup-Meu/Desenvolvimento Web/runner/.next/dev/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-6._.js:2689:31)
+   7 |
+   8 | export default async function HomePage() {
+>  9 |   const games = await prisma.game.findMany({
+     |                 ^
+  10 |     orderBy: { createdAt: "desc" },
+  11 |     select: {
+  12 |       id: true,
+✓ Compiled in 95ms
+prisma:error 
+Invalid `__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$db$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["prisma"].game.findMany()` invocation in
+C:\Users\arcan\OneDrive\Documentos\Setup-Meu\Desenvolvimento Web\runner\.next\dev\server\chunks\ssr\[root-of-the-server]__0xnz7t1._.js:878:146
+
+  875 ;
+  876 const dynamic = "force-dynamic";
+  877 async function HomePage() {
+→ 878     const games = await __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$db$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["prisma"].game.findMany(
+
+prisma:error 
+Invalid `__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$db$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["prisma"].game.findMany()` invocation in
+C:\Users\arcan\OneDrive\Documentos\Setup-Meu\Desenvolvimento Web\runner\.next\dev\server\chunks\ssr\[root-of-the-server]__0xnz7t1._.js:878:146
+
+  875 ;
+  876 const dynamic = "force-dynamic";
+  877 async function HomePage() {
+→ 878     const games = await __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$db$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["prisma"].game.findMany(
+
+⨯ Error [PrismaClientKnownRequestError]: 
+Invalid `{imported module ./lib/db.ts}["prisma"].game.findMany()` invocation in
+C:\Users\arcan\OneDrive\Documentos\Setup-Meu\Desenvolvimento Web\runner\.next\dev\server\chunks\ssr\[root-of-the-server]__0xnz7t1._.js:878:146
+
+  875 ;
+  876 const dynamic = "force-dynamic";
+  877 async function HomePage() {
+→ 878     const games = await {imported module ./lib/db.ts}["prisma"].game.findMany(
+
+    at <unknown> (app\page.tsx:9:35)
+    at async HomePage (app\page.tsx:9:17)
+   7 |
+   8 | export default async function HomePage() {
+>  9 |   const games = await prisma.game.findMany({
+     |                                   ^
+  10 |     orderBy: { createdAt: "desc" },
+  11 |     select: {
+  12 |       id: true, {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Game' },
+  clientVersion: '7.8.0',
+  digest: '2862314894'
+}
+⨯ Error [PrismaClientKnownRequestError]: 
+Invalid `{imported module ./lib/db.ts}["prisma"].game.findMany()` invocation in
+C:\Users\arcan\OneDrive\Documentos\Setup-Meu\Desenvolvimento Web\runner\.next\dev\server\chunks\ssr\[root-of-the-server]__0xnz7t1._.js:878:146
+
+  875 ;
+  876 const dynamic = "force-dynamic";
+  877 async function HomePage() {
+→ 878     const games = await {imported module ./lib/db.ts}["prisma"].game.findMany(
+
+    at <unknown> (app\page.tsx:9:35)
+    at async HomePage (app\page.tsx:9:17)
+   7 |
+   8 | export default async function HomePage() {
+>  9 |   const games = await prisma.game.findMany({
+     |                                   ^
+  10 |     orderBy: { createdAt: "desc" },
+  11 |     select: {
+  12 |       id: true, {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Game' },
+  clientVersion: '7.8.0',
+  digest: '2862314894'
+}
+ GET / 500 in 800ms (next.js: 228ms, application-code: 572ms)
+ GET / 500 in 805ms (next.js: 134ms, application-code: 671ms)
+[browser] Uncaught PrismaClientKnownRequestError: 
+Invalid `__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$db$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["prisma"].game.findMany()` invocation in
+C:\Users\arcan\OneDrive\Documentos\Setup-Meu\Desenvolvimento Web\runner\.next\dev\server\chunks\ssr\[root-of-the-server]__0xnz7t1._.js:878:146
+
+  875 ;
+  876 const dynamic = "force-dynamic";
+  877 async function HomePage() {
+→ 878     const games = await __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$db$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["prisma"].game.findMany(
+
+    at HomePage (app\page.tsx:9:17)
+    at resolveErrorDev (file://C:/Users/arcan/OneDrive/Documentos/Setup-Meu/Desenvolvimento Web/runner/.next/dev/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-6._.js:1919:120)
+    at processFullStringRow (file://C:/Users/arcan/OneDrive/Documentos/Setup-Meu/Desenvolvimento Web/runner/.next/dev/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-6._.js:2434:44)
+    at processFullBinaryRow (file://C:/Users/arcan/OneDrive/Documentos/Setup-Meu/Desenvolvimento Web/runner/.next/dev/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-6._.js:2393:29)
+    at processBinaryChunk (file://C:/Users/arcan/OneDrive/Documentos/Setup-Meu/Desenvolvimento Web/runner/.next/dev/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-6._.js:2502:221)
+    at progress (file://C:/Users/arcan/OneDrive/Documentos/Setup-Meu/Desenvolvimento Web/runner/.next/dev/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-6._.js:2689:31)
+   7 |
+   8 | export default async function HomePage() {
+>  9 |   const games = await prisma.game.findMany({
+     |                 ^
+  10 |     orderBy: { createdAt: "desc" },
+  11 |     select: {
+  12 |       id: true,
+prisma:error 
+Invalid `__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$db$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["prisma"].game.findMany()` invocation in
+C:\Users\arcan\OneDrive\Documentos\Setup-Meu\Desenvolvimento Web\runner\.next\dev\server\chunks\ssr\[root-of-the-server]__0xnz7t1._.js:878:146
+
+  875 ;
+  876 const dynamic = "force-dynamic";
+  877 async function HomePage() {
+→ 878     const games = await __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$db$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["prisma"].game.findMany(
+
+⨯ Error [PrismaClientKnownRequestError]: 
+Invalid `{imported module ./lib/db.ts}["prisma"].game.findMany()` invocation in
+C:\Users\arcan\OneDrive\Documentos\Setup-Meu\Desenvolvimento Web\runner\.next\dev\server\chunks\ssr\[root-of-the-server]__0xnz7t1._.js:878:146
+
+  875 ;
+  876 const dynamic = "force-dynamic";
+  877 async function HomePage() {
+→ 878     const games = await {imported module ./lib/db.ts}["prisma"].game.findMany(
+
+    at <unknown> (app\page.tsx:9:35)
+    at async HomePage (app\page.tsx:9:17)
+   7 |
+   8 | export default async function HomePage() {
+>  9 |   const games = await prisma.game.findMany({
+     |                                   ^
+  10 |     orderBy: { createdAt: "desc" },
+  11 |     select: {
+  12 |       id: true, {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Game' },
+  clientVersion: '7.8.0',
+  digest: '2862314894'
+}
+prisma:error 
+Invalid `__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$db$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["prisma"].game.findMany()` invocation in
+C:\Users\arcan\OneDrive\Documentos\Setup-Meu\Desenvolvimento Web\runner\.next\dev\server\chunks\ssr\[root-of-the-server]__0xnz7t1._.js:878:146
+
+  875 ;
+  876 const dynamic = "force-dynamic";
+  877 async function HomePage() {
+→ 878     const games = await __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$db$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["prisma"].game.findMany(
+
+⨯ Error [PrismaClientKnownRequestError]: 
+Invalid `{imported module ./lib/db.ts}["prisma"].game.findMany()` invocation in
+C:\Users\arcan\OneDrive\Documentos\Setup-Meu\Desenvolvimento Web\runner\.next\dev\server\chunks\ssr\[root-of-the-server]__0xnz7t1._.js:878:146
+
+  875 ;
+  876 const dynamic = "force-dynamic";
+  877 async function HomePage() {
+→ 878     const games = await {imported module ./lib/db.ts}["prisma"].game.findMany(
+
+    at <unknown> (app\page.tsx:9:35)
+    at async HomePage (app\page.tsx:9:17)
+   7 |
+   8 | export default async function HomePage() {
+>  9 |   const games = await prisma.game.findMany({
+     |                                   ^
+  10 |     orderBy: { createdAt: "desc" },
+  11 |     select: {
+  12 |       id: true, {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Game' },
+  clientVersion: '7.8.0',
+  digest: '2862314894'
+}
+ GET / 500 in 826ms (next.js: 257ms, application-code: 569ms)
+ GET / 500 in 354ms (next.js: 130ms, application-code: 224ms)
+prisma:error 
+Invalid `__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$db$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["prisma"].game.findMany()` invocation in
+C:\Users\arcan\OneDrive\Documentos\Setup-Meu\Desenvolvimento Web\runner\.next\dev\server\chunks\ssr\[root-of-the-server]__0xnz7t1._.js:878:146
+
+  875 ;
+  876 const dynamic = "force-dynamic";
+  877 async function HomePage() {
+→ 878     const games = await __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$db$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["prisma"].game.findMany(
+
+⨯ Error [PrismaClientKnownRequestError]: 
+Invalid `{imported module ./lib/db.ts}["prisma"].game.findMany()` invocation in
+C:\Users\arcan\OneDrive\Documentos\Setup-Meu\Desenvolvimento Web\runner\.next\dev\server\chunks\ssr\[root-of-the-server]__0xnz7t1._.js:878:146
+
+  875 ;
+  876 const dynamic = "force-dynamic";
+  877 async function HomePage() {
+→ 878     const games = await {imported module ./lib/db.ts}["prisma"].game.findMany(
+
+    at <unknown> (app\page.tsx:9:35)
+    at async HomePage (app\page.tsx:9:17)
+   7 |
+   8 | export default async function HomePage() {
+>  9 |   const games = await prisma.game.findMany({
+     |                                   ^
+  10 |     orderBy: { createdAt: "desc" },
+  11 |     select: {
+  12 |       id: true, {
+  code: 'ECONNREFUSED',
+  meta: { modelName: 'Game' },
+  clientVersion: '7.8.0',
+  digest: '2862314894'
+}
+ GET / 500 in 283ms (next.js: 6ms, application-code: 276ms)
+[browser] Uncaught PrismaClientKnownRequestError: 
+Invalid `__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$db$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["prisma"].game.findMany()` invocation in
+C:\Users\arcan\OneDrive\Documentos\Setup-Meu\Desenvolvimento Web\runner\.next\dev\server\chunks\ssr\[root-of-the-server]__0xnz7t1._.js:878:146
+
+  875 ;
+  876 const dynamic = "force-dynamic";
+  877 async function HomePage() {
+→ 878     const games = await __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$db$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["prisma"].game.findMany(
+
+    at HomePage (app\page.tsx:9:17)
+    at resolveErrorDev (file://C:/Users/arcan/OneDrive/Documentos/Setup-Meu/Desenvolvimento Web/runner/.next/dev/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-6._.js:1919:120)
+    at processFullStringRow (file://C:/Users/arcan/OneDrive/Documentos/Setup-Meu/Desenvolvimento Web/runner/.next/dev/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-6._.js:2434:44)
+    at processFullBinaryRow (file://C:/Users/arcan/OneDrive/Documentos/Setup-Meu/Desenvolvimento Web/runner/.next/dev/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-6._.js:2393:29)
+    at processBinaryChunk (file://C:/Users/arcan/OneDrive/Documentos/Setup-Meu/Desenvolvimento Web/runner/.next/dev/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-6._.js:2502:221)
+    at progress (file://C:/Users/arcan/OneDrive/Documentos/Setup-Meu/Desenvolvimento Web/runner/.next/dev/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-6._.js:2689:31)
+   7 |
+   8 | export default async function HomePage() {
+>  9 |   const games = await prisma.game.findMany({
+     |                 ^
+  10 |     orderBy: { createdAt: "desc" },
+  11 |     select: {
+  12 |       id: true,

@@ -127,18 +127,23 @@
     background-color: var(--background);
     background-image:
       radial-gradient(
-        1100px 620px at 8% -8%,
-        oklch(0.62 0.2 300 / 0.32),
+        1100px 620px at 6% -10%,
+        oklch(0.66 0.24 300 / 0.5),
         transparent 60%
       ),
       radial-gradient(
-        1000px 560px at 108% 6%,
-        oklch(0.62 0.17 235 / 0.28),
+        1000px 560px at 110% 4%,
+        oklch(0.66 0.2 235 / 0.42),
         transparent 58%
       ),
       radial-gradient(
-        900px 720px at 50% 118%,
-        oklch(0.6 0.2 330 / 0.24),
+        820px 680px at 80% 116%,
+        oklch(0.64 0.24 330 / 0.4),
+        transparent 60%
+      ),
+      radial-gradient(
+        760px 640px at 14% 112%,
+        oklch(0.64 0.19 195 / 0.32),
         transparent 62%
       );
     background-attachment: fixed;
@@ -149,24 +154,44 @@
 }
 
 @layer utilities {
-  /* Liquid glass surface */
+  /* Liquid glass surface — translucent, refractive, specular edges */
   .glass {
-    background: color-mix(in oklch, var(--card) 78%, transparent);
-    backdrop-filter: blur(20px) saturate(150%);
-    -webkit-backdrop-filter: blur(20px) saturate(150%);
-    border: 1px solid oklch(1 0 0 / 0.12);
+    position: relative;
+    isolation: isolate;
+    background:
+      linear-gradient(
+        140deg,
+        oklch(1 0 0 / 0.14),
+        oklch(1 0 0 / 0.03) 34%,
+        transparent 62%
+      ),
+      color-mix(in oklch, var(--card) 52%, transparent);
+    backdrop-filter: blur(28px) saturate(200%);
+    -webkit-backdrop-filter: blur(28px) saturate(200%);
+    border: 1px solid oklch(1 0 0 / 0.18);
     box-shadow:
-      0 8px 32px -8px oklch(0.1 0.03 285 / 0.55),
-      inset 0 1px 0 oklch(1 0 0 / 0.08);
+      0 10px 36px -10px oklch(0.08 0.03 285 / 0.6),
+      inset 0 1px 0 oklch(1 0 0 / 0.28),
+      inset 0 0 0 1px oklch(1 0 0 / 0.04);
   }
   .glass-strong {
-    background: color-mix(in oklch, var(--card) 92%, transparent);
-    backdrop-filter: blur(28px) saturate(160%);
-    -webkit-backdrop-filter: blur(28px) saturate(160%);
-    border: 1px solid oklch(1 0 0 / 0.14);
+    position: relative;
+    isolation: isolate;
+    background:
+      linear-gradient(
+        140deg,
+        oklch(1 0 0 / 0.16),
+        oklch(1 0 0 / 0.04) 32%,
+        transparent 60%
+      ),
+      color-mix(in oklch, var(--card) 68%, transparent);
+    backdrop-filter: blur(40px) saturate(210%);
+    -webkit-backdrop-filter: blur(40px) saturate(210%);
+    border: 1px solid oklch(1 0 0 / 0.2);
     box-shadow:
-      0 20px 60px -12px oklch(0.08 0.03 285 / 0.7),
-      inset 0 1px 0 oklch(1 0 0 / 0.1);
+      0 24px 70px -14px oklch(0.06 0.03 285 / 0.75),
+      inset 0 1px 0 oklch(1 0 0 / 0.32),
+      inset 0 0 0 1px oklch(1 0 0 / 0.05);
   }
   .glass-hover {
     transition:
@@ -175,10 +200,11 @@
       border-color 0.2s ease;
   }
   .glass-hover:hover {
-    border-color: oklch(0.66 0.2 288 / 0.4);
+    border-color: oklch(0.72 0.19 300 / 0.55);
     box-shadow:
-      0 24px 60px -14px oklch(0.08 0.03 285 / 0.7),
-      0 0 0 1px oklch(0.66 0.2 288 / 0.25),
-      inset 0 1px 0 oklch(1 0 0 / 0.12);
+      0 30px 70px -16px oklch(0.06 0.03 285 / 0.75),
+      0 0 0 1px oklch(0.7 0.2 300 / 0.35),
+      0 0 40px -6px oklch(0.66 0.24 300 / 0.35),
+      inset 0 1px 0 oklch(1 0 0 / 0.34);
   }
 }

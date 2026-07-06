@@ -20,10 +20,12 @@ export default async function AdminGamesPage() {
 
   return (
     <>
-      <div className="mb-8 flex items-center justify-between gap-4">
+      <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-3xl font-semibold tracking-tight">Games</h1>
-          <p className="text-muted-foreground mt-1">
+          <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+            Games
+          </h1>
+          <p className="text-muted-foreground mt-1 text-sm sm:text-base">
             Gerencie os jogos da plataforma.
           </p>
         </div>

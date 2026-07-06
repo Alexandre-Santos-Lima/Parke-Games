@@ -50,12 +50,12 @@ function GameRow({ game }: { game: GameCardData }) {
   }
 
   return (
-    <li className="hover:bg-white/[0.03] flex items-center gap-4 p-3 pr-4 transition-colors">
+    <li className="hover:bg-white/[0.03] flex items-center gap-3 p-3 pr-3 transition-colors sm:gap-4 sm:pr-4">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={game.imageUrl}
         alt={game.title}
-        className="bg-muted size-14 shrink-0 rounded-md object-cover"
+        className="bg-muted size-12 shrink-0 rounded-md object-cover sm:size-14"
       />
       <div className="min-w-0 flex-1">
         <p className="truncate font-medium" title={game.title}>
@@ -76,6 +76,7 @@ function GameRow({ game }: { game: GameCardData }) {
         variant="outline"
         size="sm"
         nativeButton={false}
+        className="shrink-0"
         render={
           <Link
             href={`/games/${game.id}/${game.entry}`}
@@ -85,7 +86,7 @@ function GameRow({ game }: { game: GameCardData }) {
         }
       >
         <Play className="size-4" />
-        Jogar
+        <span className="hidden sm:inline">Jogar</span>
       </Button>
       <Button
         variant="ghost"

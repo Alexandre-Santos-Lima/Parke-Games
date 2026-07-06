@@ -22,14 +22,19 @@ export function UsersManager({
 
   return (
     <>
-      <div className="mb-8 flex items-center justify-between gap-4">
+      <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-3xl font-semibold tracking-tight">Usuários</h1>
-          <p className="text-muted-foreground mt-1">
+          <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+            Usuários
+          </h1>
+          <p className="text-muted-foreground mt-1 text-sm sm:text-base">
             Quem pode acessar o painel de administração.
           </p>
         </div>
-        <Button onClick={() => setDialog({ open: true, user: null })}>
+        <Button
+          onClick={() => setDialog({ open: true, user: null })}
+          className="w-full sm:w-auto"
+        >
           <Plus className="size-4" />
           Adicionar usuário
         </Button>

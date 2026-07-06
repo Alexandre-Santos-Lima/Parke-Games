@@ -23,14 +23,14 @@ export default async function HomePage() {
     <>
       <SiteHeader />
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-10 sm:px-6">
-        <div className="mb-10 mt-4">
-          <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">
+        <div className="mb-8 mt-2 sm:mb-10 sm:mt-4">
+          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl">
             Jogue direto no{" "}
             <span className="bg-gradient-to-r from-violet-400 via-fuchsia-400 to-sky-400 bg-clip-text text-transparent">
               navegador
             </span>
           </h1>
-          <p className="text-muted-foreground mt-3 max-w-xl text-base">
+          <p className="text-muted-foreground mt-3 max-w-xl text-sm sm:text-base">
             Uma coleção de games em Pygame, microStudio, MakeCode e mais.
             Escolha um e clique em Jogar — abre em uma nova aba.
           </p>
