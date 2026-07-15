@@ -9,7 +9,8 @@ export type GameCardData = {
   title: string;
   author: string;
   imageUrl: string;
-  entry: string;
+  /** Absolute URL of the playable bundle in object storage. */
+  playUrl: string;
   type: string;
   embedUrl: string | null;
 };
@@ -45,7 +46,7 @@ export function GameCard({ game }: { game: GameCardData }) {
           nativeButton={false}
           render={
             <Link
-              href={`/games/${game.id}/${game.entry}`}
+              href={game.playUrl}
               target="_blank"
               rel="noopener noreferrer"
             />

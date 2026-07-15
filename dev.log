@@ -885,3 +885,26 @@ C:\Users\arcan\OneDrive\Documentos\Setup-Meu\Desenvolvimento Web\runner\.next\de
   10 |     orderBy: { createdAt: "desc" },
   11 |     select: {
   12 |       id: true,
+[browser] Uncaught PrismaClientKnownRequestError: 
+Invalid `__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$db$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["prisma"].game.findMany()` invocation in
+C:\Users\arcan\OneDrive\Documentos\Setup-Meu\Desenvolvimento Web\runner\.next\dev\server\chunks\ssr\[root-of-the-server]__0xnz7t1._.js:878:146
+
+  875 ;
+  876 const dynamic = "force-dynamic";
+  877 async function HomePage() {
+→ 878     const games = await __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$db$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["prisma"].game.findMany(
+
+    at <unknown> (app\page.tsx:9:35)
+    at  HomePage (app\page.tsx:9:17)
+    at resolveErrorDev (file://C:/Users/arcan/OneDrive/Documentos/Setup-Meu/Desenvolvimento Web/runner/.next/dev/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-6._.js:1919:105)
+    at processFullStringRow (file://C:/Users/arcan/OneDrive/Documentos/Setup-Meu/Desenvolvimento Web/runner/.next/dev/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-6._.js:2434:29)
+    at processFullBinaryRow (file://C:/Users/arcan/OneDrive/Documentos/Setup-Meu/Desenvolvimento Web/runner/.next/dev/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-6._.js:2393:9)
+    at processBinaryChunk (file://C:/Users/arcan/OneDrive/Documentos/Setup-Meu/Desenvolvimento Web/runner/.next/dev/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-6._.js:2502:221)
+    at progress (file://C:/Users/arcan/OneDrive/Documentos/Setup-Meu/Desenvolvimento Web/runner/.next/dev/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-6._.js:2689:13)
+   7 |
+   8 | export default async function HomePage() {
+>  9 |   const games = await prisma.game.findMany({
+     |                                   ^
+  10 |     orderBy: { createdAt: "desc" },
+  11 |     select: {
+  12 |       id: true,

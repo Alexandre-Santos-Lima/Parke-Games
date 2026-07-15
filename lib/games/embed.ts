@@ -1,7 +1,5 @@
-import { promises as fs } from "node:fs";
-import path from "node:path";
-
-const GAMES_DIR = path.join(process.cwd(), "public", "games");
+import { putObject } from "@/lib/storage";
+import { gameKey } from "@/lib/games/urls";
 
 function escapeHtml(t: string) {
   return t.replace(
@@ -64,13 +62,12 @@ export async function writeEmbedBundle(
   title: string,
   url: string,
 ): Promise<string> {
-  const dir = path.join(GAMES_DIR, id);
-  await fs.mkdir(dir, { recursive: true });
-
-  // 4:3 box that always fits the viewport, or full-bleed for generic sources.
-  const iframeCss = isMakeCode(url)
-    ? "width: min(100vw, 133.333vh); aspect-ratio: 4 / 3; max-height: 100vh;"
-    : "width: 100%; height: 100%;";
+  // MakeCode: 4:3 framed box centered on cream. Generic sources: full-bleed
+  // (they bring their own layout, and a frame could crop them).
+  const makecode = isMakeCode(url);
+  const iframeCss = makecode
+    ? "width: min(94vw, 125vh); aspect-ratio: 4 / 3; max-height: 92vh; border-radius: 20px; border: 6px solid var(--kid-ink); box-shadow: 0 10px 0 0 var(--kid-ink); background: #000;"
+    : "width: 100%; height: 100%; border: 0;";
 
   const html = `<!doctype html>
 <html lang="pt-BR">
@@ -79,16 +76,17 @@ export async function writeEmbedBundle(
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>${escapeHtml(title)}</title>
 <style>
+  :root { --kid-cream: #f7f1e3; --kid-ink: #2e2748; }
   html, body {
     margin: 0;
     height: 100%;
-    background: #000;
+    background: ${makecode ? "var(--kid-cream)" : "#000"};
     overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
   }
-  iframe { display: block; border: 0; ${iframeCss} }
+  iframe { display: block; ${iframeCss} }
 </style>
 </head>
 <body>
@@ -101,6 +99,6 @@ export async function writeEmbedBundle(
 </body>
 </html>
 `;
-  await fs.writeFile(path.join(dir, "index.html"), html);
+  await putObject(gameKey(id, "index.html"), html, "text/html; charset=utf-8");
   return "index.html";
 }

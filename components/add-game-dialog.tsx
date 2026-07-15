@@ -2,63 +2,138 @@
 
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import {
-  Code2,
-  FileArchive,
-  Globe,
-  ImageIcon,
-  Loader2,
-  Plus,
-} from "lucide-react";
+import { ArrowLeft, Loader2, Plus } from "lucide-react";
 import { toast } from "sonner";
+import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   Dialog,
   DialogContent,
   DialogDescription,
-  DialogFooter,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { KidMascot } from "@/components/kid-mascot";
 import { STARTER_CODE } from "@/lib/games/starter";
 
-type GameType = "pygame" | "html5" | "embed";
+/** What the kid made, and how they'll hand it in. */
+type Kind = "pygame-code" | "pygame-zip" | "html5" | "embed";
+
+const KINDS: {
+  id: Kind;
+  emoji: string;
+  title: string;
+  hint: string;
+  color: string;
+}[] = [
+  {
+    id: "pygame-code",
+    emoji: "🐍",
+    title: "Escrevi em Python",
+    hint: "Vou colar meu código",
+    color: "bg-kid-mint",
+  },
+  {
+    id: "pygame-zip",
+    emoji: "📦",
+    title: "Meu Python tem vários arquivos",
+    hint: "Vou mandar a pasta zipada",
+    color: "bg-kid-sky",
+  },
+  {
+    id: "html5",
+    emoji: "🎮",
+    title: "Fiz no microStudio",
+    hint: "Vou mandar o .zip que exportei",
+    color: "bg-kid-sun",
+  },
+  {
+    id: "embed",
+    emoji: "🕹️",
+    title: "Fiz no MakeCode",
+    hint: "Tenho o link do meu jogo",
+    color: "bg-kid-berry",
+  },
+];
+
+const HEADINGS = [
+  { title: "Como você fez seu jogo?", sub: "Escolhe uma opção pra começar 👇" },
+  {
+    title: "Manda o seu jogo!",
+    sub: "Arrasta o arquivo ou clica pra escolher.",
+  },
+  { title: "Última parte!", sub: "Uma capa bonita e o nome do jogo." },
+];
 
 export function AddGameDialog() {
   const router = useRouter();
-  const formRef = useRef<HTMLFormElement>(null);
   const [open, setOpen] = useState(false);
   const [pending, setPending] = useState(false);
-  const [tab, setTab] = useState<GameType>("pygame");
-  const [pygameMode, setPygameMode] = useState<"code" | "zip">("code");
-  const [imageName, setImageName] = useState<string | null>(null);
-  const [zipName, setZipName] = useState<string | null>(null);
-  const [projectZipName, setProjectZipName] = useState<string | null>(null);
+
+  const [step, setStep] = useState(1);
+  const [kind, setKind] = useState<Kind | null>(null);
+
+  const [code, setCode] = useState("");
+  const [gameZip, setGameZip] = useState<File | null>(null);
+  const [url, setUrl] = useState("");
+
+  const [image, setImage] = useState<File | null>(null);
+  const [preview, setPreview] = useState<string | null>(null);
+  const [title, setTitle] = useState("");
+  const [author, setAuthor] = useState("");
 
   function reset() {
-    formRef.current?.reset();
-    setImageName(null);
-    setZipName(null);
-    setProjectZipName(null);
-    setPygameMode("code");
-    setTab("pygame");
+    setStep(1);
+    setKind(null);
+    setCode("");
+    setGameZip(null);
+    setUrl("");
+    setImage(null);
+    if (preview) URL.revokeObjectURL(preview);
+    setPreview(null);
+    setTitle("");
+    setAuthor("");
   }
 
-  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
+  function pickImage(file: File | null) {
+    if (preview) URL.revokeObjectURL(preview);
+    setImage(file);
+    setPreview(file ? URL.createObjectURL(file) : null);
+  }
+
+  const step2Ready =
+    (kind === "pygame-code" && code.trim().length > 0) ||
+    ((kind === "pygame-zip" || kind === "html5") && !!gameZip) ||
+    (kind === "embed" && url.trim().length > 0);
+  const step3Ready = !!image && title.trim() !== "" && author.trim() !== "";
+
+  async function publish() {
+    if (!kind || !step3Ready) return;
     setPending(true);
-    const data = new FormData(e.currentTarget);
-    data.set("type", tab);
+
+    const data = new FormData();
+    data.set("title", title.trim());
+    data.set("author", author.trim());
+    data.set("image", image!);
+    data.set(
+      "type",
+      kind === "embed" ? "embed" : kind === "html5" ? "html5" : "pygame",
+    );
+    if (kind === "pygame-code") data.set("code", code);
+    if (kind === "pygame-zip") data.set("projectZip", gameZip!);
+    if (kind === "html5") data.set("zip", gameZip!);
+    if (kind === "embed") data.set("url", url.trim());
+
     try {
       const res = await fetch("/api/games", { method: "POST", body: data });
       const json = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(json?.error ?? "Falha ao salvar o jogo");
-      toast.success("Jogo adicionado!");
+      if (!res.ok) throw new Error(json?.error ?? "Não deu para salvar o jogo");
+
+      toast.success("Seu jogo está no ar! 🎉");
       if (Array.isArray(json?.warnings)) {
         for (const w of json.warnings)
           toast.warning(String(w), { duration: 9000 });
@@ -67,11 +142,13 @@ export function AddGameDialog() {
       reset();
       router.refresh();
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Erro inesperado");
+      toast.error(err instanceof Error ? err.message : "Algo deu errado 😕");
     } finally {
       setPending(false);
     }
   }
+
+  const heading = HEADINGS[step - 1];
 
   return (
     <Dialog
@@ -83,173 +160,289 @@ export function AddGameDialog() {
     >
       <DialogTrigger render={<Button className="w-full sm:w-auto" />}>
         <Plus className="size-4" />
-        Adicionar Game
+        Novo jogo
       </DialogTrigger>
-      <DialogContent className="glass-strong max-h-[90vh] gap-0 overflow-y-auto border-0 sm:max-w-2xl">
-        <DialogHeader>
-          <DialogTitle>Adicionar Game</DialogTitle>
-          <DialogDescription>
-            Publique um jogo em Pygame (código), um export HTML5 em .zip
-            (microStudio, Godot…) ou embarque por URL (MakeCode Arcade, jogos
-            públicos).
-          </DialogDescription>
+
+      <DialogContent className="kid-panel bg-kid-cream text-kid-ink max-h-[90vh] gap-5 overflow-y-auto rounded-4xl p-6 sm:max-w-xl">
+        <DialogHeader className="flex-row items-center gap-3">
+          <KidMascot
+            mood={step === 1 ? "happy" : step === 2 ? "focused" : "cheer"}
+          />
+          <div className="min-w-0">
+            <DialogTitle className="text-kid-ink text-2xl font-extrabold tracking-tight sm:text-3xl">
+              {heading.title}
+            </DialogTitle>
+            <DialogDescription className="text-base">
+              {heading.sub}
+            </DialogDescription>
+          </div>
         </DialogHeader>
 
-        <form ref={formRef} onSubmit={onSubmit} className="grid gap-4 py-4">
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div className="grid gap-2">
-              <Label htmlFor="title">Nome do jogo</Label>
-              <Input id="title" name="title" required maxLength={120} />
-            </div>
-            <div className="grid gap-2">
-              <Label htmlFor="author">Autor</Label>
-              <Input id="author" name="author" required maxLength={120} />
-            </div>
-          </div>
+        <Steps current={step} />
 
+        {step === 1 && (
+          <div className="grid gap-3 sm:grid-cols-2">
+            {KINDS.map((k) => (
+              <button
+                key={k.id}
+                type="button"
+                onClick={() => {
+                  setKind(k.id);
+                  setGameZip(null);
+                  setStep(2);
+                }}
+                className={cn(
+                  "kid-tile text-kid-ink flex flex-col items-start gap-0.5 rounded-3xl p-4 text-left",
+                  "focus-visible:outline-kid-ink focus-visible:outline-3 focus-visible:outline-offset-2",
+                  k.color,
+                )}
+              >
+                <span className="text-4xl">{k.emoji}</span>
+                <span className="mt-1 text-lg leading-tight font-extrabold">
+                  {k.title}
+                </span>
+                <span className="text-sm font-semibold opacity-70">
+                  {k.hint}
+                </span>
+              </button>
+            ))}
+          </div>
+        )}
+
+        {step === 2 && kind === "pygame-code" && (
           <div className="grid gap-2">
-            <Label htmlFor="image">Imagem do jogo</Label>
-            <Input
-              id="image"
-              name="image"
-              type="file"
-              accept="image/png,image/jpeg,image/webp,image/gif"
-              required
-              className="file:text-foreground file:mr-3 file:cursor-pointer"
-              onChange={(e) => setImageName(e.target.files?.[0]?.name ?? null)}
+            <div className="flex items-center justify-between gap-2">
+              <Label htmlFor="code" className="text-base">
+                Cola aqui o seu código
+              </Label>
+              <button
+                type="button"
+                onClick={() => setCode(STARTER_CODE)}
+                className="text-kid-grape text-sm font-bold underline underline-offset-4"
+              >
+                ✨ usar um exemplo
+              </button>
+            </div>
+            <Textarea
+              id="code"
+              value={code}
+              onChange={(e) => setCode(e.target.value)}
+              spellCheck={false}
+              placeholder="import pygame&#10;..."
+              className="h-56 resize-y rounded-2xl p-4 font-mono text-xs leading-relaxed"
             />
-            <p className="text-muted-foreground flex items-center gap-1.5 text-xs">
-              <ImageIcon className="size-3.5" />
-              {imageName ?? "PNG, JPG, WEBP ou GIF — até 5MB"}
+            <p className="text-sm font-medium opacity-70">
+              Pode colar do jeitinho que você escreveu — a gente arruma pra
+              rodar no navegador. 🪄
             </p>
           </div>
+        )}
 
-          <Tabs value={tab} onValueChange={(v) => setTab(v as GameType)}>
-            <TabsList className="w-full">
-              <TabsTrigger value="pygame" className="flex-1">
-                <Code2 className="size-4" />
-                Pygame
-              </TabsTrigger>
-              <TabsTrigger value="html5" className="flex-1">
-                <FileArchive className="size-4" />
-                HTML5<span className="hidden sm:inline">&nbsp;(zip)</span>
-              </TabsTrigger>
-              <TabsTrigger value="embed" className="flex-1">
-                <Globe className="size-4" />
-                <span className="sm:hidden">URL</span>
-                <span className="hidden sm:inline">MakeCode / URL</span>
-              </TabsTrigger>
-            </TabsList>
+        {step === 2 && (kind === "pygame-zip" || kind === "html5") && (
+          <DropZone
+            accept=".zip,application/zip,application/x-zip-compressed"
+            file={gameZip}
+            onPick={setGameZip}
+            emoji="📦"
+            label="Solta o .zip aqui"
+            hint={
+              kind === "html5"
+                ? "No microStudio: Export → HTML5"
+                : "A pasta do seu jogo, com o main.py dentro"
+            }
+          />
+        )}
 
-            <TabsContent value="pygame" className="mt-4 grid gap-3">
-              <div className="bg-muted/50 grid grid-cols-2 gap-1 rounded-lg p-1">
-                <Button
-                  type="button"
-                  size="sm"
-                  variant={pygameMode === "code" ? "default" : "ghost"}
-                  onClick={() => setPygameMode("code")}
-                >
-                  <Code2 className="size-4" />
-                  Colar código
-                </Button>
-                <Button
-                  type="button"
-                  size="sm"
-                  variant={pygameMode === "zip" ? "default" : "ghost"}
-                  onClick={() => setPygameMode("zip")}
-                >
-                  <FileArchive className="size-4" />
-                  Projeto (.zip)
-                </Button>
+        {step === 2 && kind === "embed" && (
+          <div className="grid gap-2">
+            <Label htmlFor="url" className="text-base">
+              Cola o link do seu jogo
+            </Label>
+            <Input
+              id="url"
+              type="url"
+              inputMode="url"
+              value={url}
+              onChange={(e) => setUrl(e.target.value)}
+              placeholder="https://arcade.makecode.com/..."
+              className="h-14 rounded-2xl px-4 text-base"
+            />
+            <p className="text-sm font-medium opacity-70">
+              No MakeCode, clica em <strong>Share</strong> e copia o link. 🔗
+            </p>
+          </div>
+        )}
+
+        {step === 3 && (
+          <div className="grid gap-4">
+            <DropZone
+              accept="image/png,image/jpeg,image/webp,image/gif"
+              file={image}
+              onPick={pickImage}
+              preview={preview}
+              emoji="🖼️"
+              label="Escolhe uma capa"
+              hint="Uma imagem que mostre o seu jogo"
+            />
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid gap-1.5">
+                <Label htmlFor="title" className="text-base">
+                  Nome do jogo
+                </Label>
+                <Input
+                  id="title"
+                  value={title}
+                  onChange={(e) => setTitle(e.target.value)}
+                  maxLength={120}
+                  placeholder="Nave Espacial"
+                  className="h-14 rounded-2xl px-4 text-base"
+                />
               </div>
+              <div className="grid gap-1.5">
+                <Label htmlFor="author" className="text-base">
+                  Quem fez?
+                </Label>
+                <Input
+                  id="author"
+                  value={author}
+                  onChange={(e) => setAuthor(e.target.value)}
+                  maxLength={120}
+                  placeholder="Seu nome"
+                  className="h-14 rounded-2xl px-4 text-base"
+                />
+              </div>
+            </div>
+          </div>
+        )}
 
-              {pygameMode === "code" ? (
-                <div className="grid gap-2">
-                  <Label htmlFor="code">Código do jogo (main.py)</Label>
-                  <Textarea
-                    id="code"
-                    name="code"
-                    required={tab === "pygame" && pygameMode === "code"}
-                    defaultValue={STARTER_CODE}
-                    spellCheck={false}
-                    className="h-52 resize-y font-mono text-xs leading-relaxed"
-                  />
-                  <p className="text-muted-foreground text-xs">
-                    Cole seu Pygame normal — a plataforma adapta automaticamente
-                    para rodar no navegador.
-                  </p>
-                </div>
-              ) : (
-                <div className="grid gap-2">
-                  <Label htmlFor="projectZip">Projeto Pygame (.zip)</Label>
-                  <Input
-                    id="projectZip"
-                    name="projectZip"
-                    type="file"
-                    accept=".zip,application/zip,application/x-zip-compressed"
-                    required={tab === "pygame" && pygameMode === "zip"}
-                    className="file:text-foreground file:mr-3 file:cursor-pointer"
-                    onChange={(e) =>
-                      setProjectZipName(e.target.files?.[0]?.name ?? null)
-                    }
-                  />
-                  <p className="text-muted-foreground flex items-center gap-1.5 text-xs">
-                    <FileArchive className="size-3.5" />
-                    {projectZipName ??
-                      "Zip com main.py na raiz + assets/módulos. O loop vira async automaticamente."}
-                  </p>
-                </div>
-              )}
-            </TabsContent>
+        <div className="flex items-center justify-between gap-3">
+          {step > 1 ? (
+            <button
+              type="button"
+              onClick={() => setStep(step - 1)}
+              disabled={pending}
+              className="text-kid-ink flex items-center gap-1 text-base font-bold opacity-70 hover:opacity-100 disabled:opacity-40"
+            >
+              <ArrowLeft className="size-5" />
+              Voltar
+            </button>
+          ) : (
+            <span />
+          )}
 
-            <TabsContent value="html5" className="mt-4 grid gap-2">
-              <Label htmlFor="zip">Export HTML5 (.zip)</Label>
-              <Input
-                id="zip"
-                name="zip"
-                type="file"
-                accept=".zip,application/zip,application/x-zip-compressed"
-                required={tab === "html5"}
-                className="file:text-foreground file:mr-3 file:cursor-pointer"
-                onChange={(e) => setZipName(e.target.files?.[0]?.name ?? null)}
-              />
-              <p className="text-muted-foreground flex items-center gap-1.5 text-xs">
-                <FileArchive className="size-3.5" />
-                {zipName ??
-                  "No microStudio: Export → HTML5. O zip precisa ter um index.html."}
-              </p>
-            </TabsContent>
-
-            <TabsContent value="embed" className="mt-4 grid gap-2">
-              <Label htmlFor="url">URL do jogo</Label>
-              <Input
-                id="url"
-                name="url"
-                type="url"
-                required={tab === "embed"}
-                placeholder="https://arcade.makecode.com/S12345-..."
-                inputMode="url"
-              />
-              <p className="text-muted-foreground flex items-center gap-1.5 text-xs">
-                <Globe className="size-3.5" />
-                MakeCode Arcade: clique em Share e cole o link. Também serve
-                para jogos públicos do microStudio, itch.io, etc.
-              </p>
-            </TabsContent>
-          </Tabs>
-
-          <DialogFooter>
-            <Button type="submit" disabled={pending}>
-              {pending ? (
-                <Loader2 className="size-4 animate-spin" />
-              ) : (
-                <Plus className="size-4" />
-              )}
-              Salvar jogo
+          {step === 2 && (
+            <Button
+              type="button"
+              disabled={!step2Ready}
+              onClick={() => setStep(3)}
+              className="kid-chunky bg-kid-grape h-14 rounded-2xl px-7 text-lg text-white"
+            >
+              Continuar →
             </Button>
-          </DialogFooter>
-        </form>
+          )}
+
+          {step === 3 && (
+            <Button
+              type="button"
+              disabled={!step3Ready || pending}
+              onClick={publish}
+              className="kid-chunky bg-kid-grape h-14 rounded-2xl px-7 text-lg text-white"
+            >
+              {pending ? (
+                <Loader2 className="size-5 animate-spin" />
+              ) : (
+                <span className="text-xl">🚀</span>
+              )}
+              Publicar!
+            </Button>
+          )}
+        </div>
       </DialogContent>
     </Dialog>
+  );
+}
+
+function Steps({ current }: { current: number }) {
+  const colors = ["bg-kid-mint", "bg-kid-sun", "bg-kid-grape"];
+  return (
+    <div className="flex items-center gap-2" aria-hidden="true">
+      {colors.map((c, i) => (
+        <span
+          key={c}
+          className={cn(
+            "border-kid-ink h-3 flex-1 rounded-full border-2 transition-colors",
+            i < current ? c : "bg-kid-paper",
+          )}
+        />
+      ))}
+    </div>
+  );
+}
+
+function DropZone({
+  accept,
+  file,
+  onPick,
+  preview,
+  emoji,
+  label,
+  hint,
+}: {
+  accept: string;
+  file: File | null;
+  onPick: (f: File | null) => void;
+  preview?: string | null;
+  emoji: string;
+  label: string;
+  hint: string;
+}) {
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [over, setOver] = useState(false);
+
+  return (
+    <button
+      type="button"
+      onClick={() => inputRef.current?.click()}
+      onDragOver={(e) => {
+        e.preventDefault();
+        setOver(true);
+      }}
+      onDragLeave={() => setOver(false)}
+      onDrop={(e) => {
+        e.preventDefault();
+        setOver(false);
+        const dropped = e.dataTransfer.files?.[0];
+        if (dropped) onPick(dropped);
+      }}
+      className={cn(
+        "border-kid-ink relative flex w-full flex-col items-center justify-center gap-1 overflow-hidden rounded-3xl border-3 border-dashed p-8 text-center transition-colors",
+        "focus-visible:outline-kid-ink focus-visible:outline-3 focus-visible:outline-offset-2",
+        over ? "bg-kid-mint" : file ? "bg-kid-sun" : "bg-kid-paper",
+      )}
+    >
+      {preview && (
+        /* eslint-disable-next-line @next/next/no-img-element */
+        <img
+          src={preview}
+          alt=""
+          className="absolute inset-0 size-full object-cover opacity-40"
+        />
+      )}
+      <span className="relative z-10 text-5xl">{emoji}</span>
+      <span className="text-kid-ink relative z-10 text-lg font-extrabold">
+        {file ? file.name : label}
+      </span>
+      <span className="text-kid-ink relative z-10 text-sm font-semibold opacity-70">
+        {file ? "Clica pra trocar" : hint}
+      </span>
+
+      <input
+        ref={inputRef}
+        type="file"
+        accept={accept}
+        className="hidden"
+        onChange={(e) => onPick(e.target.files?.[0] ?? null)}
+      />
+    </button>
   );
 }

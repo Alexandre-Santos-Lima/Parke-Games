@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Gamepad2, LogIn } from "lucide-react";
+import Image from "next/image";
+import { LogIn } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export function SiteHeader({ right }: { right?: React.ReactNode }) {
@@ -8,14 +9,17 @@ export function SiteHeader({ right }: { right?: React.ReactNode }) {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
         <Link
           href="/"
-          className="group flex min-w-0 items-center gap-2.5 font-semibold"
+          aria-label="Parke Games — página inicial"
+          className="flex min-w-0 shrink-0 items-center"
         >
-          <span className="from-primary grid size-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br to-fuchsia-500 shadow-lg shadow-fuchsia-500/25 ring-1 ring-white/20">
-            <Gamepad2 className="size-5 text-white" />
-          </span>
-          <span className="truncate text-base tracking-tight sm:text-lg">
-            Parke <span className="text-muted-foreground">Games</span>
-          </span>
+          <Image
+            src="/brand/logo.png"
+            alt="Parke Games"
+            width={960}
+            height={523}
+            priority
+            className="h-9 w-auto rounded-lg ring-1 ring-white/15 sm:h-10"
+          />
         </Link>
         {right ?? (
           <Button

@@ -1,0 +1,26 @@
+node_modules
+.next
+.git
+.github
+.env
+.env.*
+!.env.example
+
+# generated at build time inside the image
+lib/generated
+
+# runtime data — lives on volumes, never in the image
+public/uploads
+public/games
+
+# local-only
+docker-compose.yml
+dev.log
+*.tsbuildinfo
+next-env.d.ts
+_tmp_check.mjs
+README.md
+DEPLOY.md
+.vscode
+.idea
+.DS_Store

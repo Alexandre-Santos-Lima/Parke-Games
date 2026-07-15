@@ -1,27 +1,24 @@
 /**
- * Seed the single admin user via Better Auth (so the password is hashed the
- * same way the login flow expects). Run with: bun run db:seed
+ * Seed the admin declared in .env (ADMIN_EMAIL / ADMIN_PASSWORD).
+ * Same code path production takes on boot — see instrumentation.ts.
+ * Run with: bun run db:seed
  */
-import { auth } from "@/lib/auth";
+import { ensureAdminUser } from "@/lib/auth/bootstrap";
 import { prisma } from "@/lib/db";
 
 async function main() {
-  const email = process.env.ADMIN_EMAIL;
-  const password = process.env.ADMIN_PASSWORD;
-  const name = process.env.ADMIN_NAME ?? "Admin";
+  const result = await ensureAdminUser();
 
-  if (!email || !password) {
-    throw new Error("ADMIN_EMAIL and ADMIN_PASSWORD must be set in .env");
+  switch (result.status) {
+    case "created":
+      console.log(`✓ Admin criado: ${result.email}`);
+      break;
+    case "exists":
+      console.log(`✓ Admin já existe: ${result.email}`);
+      break;
+    case "skipped":
+      throw new Error(`Seed não executado — ${result.reason}`);
   }
-
-  const existing = await prisma.user.findUnique({ where: { email } });
-  if (existing) {
-    console.log(`✓ Admin already exists: ${email}`);
-    return;
-  }
-
-  await auth.api.signUpEmail({ body: { email, password, name } });
-  console.log(`✓ Admin created: ${email}`);
 }
 
 main()

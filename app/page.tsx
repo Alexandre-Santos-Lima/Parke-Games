@@ -1,12 +1,13 @@
-import { Gamepad2 } from "lucide-react";
+import Image from "next/image";
 import { prisma } from "@/lib/db";
+import { playUrl } from "@/lib/games/urls";
 import { SiteHeader } from "@/components/site-header";
 import { GameCard } from "@/components/game-card";
 
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const games = await prisma.game.findMany({
+  const rows = await prisma.game.findMany({
     orderBy: { createdAt: "desc" },
     select: {
       id: true,
@@ -18,6 +19,7 @@ export default async function HomePage() {
       embedUrl: true,
     },
   });
+  const games = rows.map((g) => ({ ...g, playUrl: playUrl(g.id, g.entry) }));
 
   return (
     <>
@@ -37,10 +39,14 @@ export default async function HomePage() {
         </div>
 
         {games.length === 0 ? (
-          <div className="glass flex flex-col items-center justify-center gap-3 rounded-2xl py-24 text-center">
-            <div className="bg-primary/15 text-primary grid size-14 place-items-center rounded-full ring-1 ring-white/10">
-              <Gamepad2 className="size-7" />
-            </div>
+          <div className="glass flex flex-col items-center justify-center gap-4 rounded-2xl py-24 text-center">
+            <Image
+              src="/brand/icon-192.png"
+              alt="Parke Games"
+              width={192}
+              height={192}
+              className="size-20 rounded-2xl ring-1 ring-white/10"
+            />
             <p className="text-muted-foreground">
               Nenhum jogo ainda. Adicione o primeiro no painel de{" "}
               <span className="text-foreground font-medium">Admin</span>.

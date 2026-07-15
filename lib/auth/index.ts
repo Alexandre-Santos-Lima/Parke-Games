@@ -12,8 +12,13 @@ export const auth = betterAuth({
   emailAndPassword: {
     enabled: true,
     autoSignIn: true,
-    // Single-admin internal tool: no email verification flow.
+    // Internal tool: no email verification flow.
     requireEmailVerification: false,
+    // There is no public sign-up. Every account gets role "admin", so an open
+    // /sign-up/email endpoint would hand the panel to anyone. The first admin
+    // comes from ADMIN_EMAIL/ADMIN_PASSWORD (lib/auth/bootstrap.ts); the rest
+    // are created in Admin → Usuários.
+    disableSignUp: true,
   },
   session: {
     expiresIn: 60 * 60 * 24 * 7, // 7 days

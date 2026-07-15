@@ -78,11 +78,7 @@ function GameRow({ game }: { game: GameCardData }) {
         nativeButton={false}
         className="shrink-0"
         render={
-          <Link
-            href={`/games/${game.id}/${game.entry}`}
-            target="_blank"
-            rel="noopener noreferrer"
-          />
+          <Link href={game.playUrl} target="_blank" rel="noopener noreferrer" />
         }
       >
         <Play className="size-4" />

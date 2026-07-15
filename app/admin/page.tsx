@@ -1,11 +1,12 @@
 import { prisma } from "@/lib/db";
+import { playUrl } from "@/lib/games/urls";
 import { AddGameDialog } from "@/components/add-game-dialog";
 import { AdminGameList } from "@/components/admin-game-list";
 
 export const dynamic = "force-dynamic";
 
 export default async function AdminGamesPage() {
-  const games = await prisma.game.findMany({
+  const rows = await prisma.game.findMany({
     orderBy: { createdAt: "desc" },
     select: {
       id: true,
@@ -17,6 +18,7 @@ export default async function AdminGamesPage() {
       embedUrl: true,
     },
   });
+  const games = rows.map((g) => ({ ...g, playUrl: playUrl(g.id, g.entry) }));
 
   return (
     <>
