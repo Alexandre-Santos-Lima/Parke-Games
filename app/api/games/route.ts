@@ -78,7 +78,7 @@ export async function POST(req: Request) {
   }
   if (!IMAGE_TYPES.includes(image.type as (typeof IMAGE_TYPES)[number])) {
     return NextResponse.json(
-      { error: "Formato de imagem inválido — use png, jpg, webp ou gif" },
+      { error: "Formato de imagem inválido, use png, jpg, webp ou gif" },
       { status: 400 },
     );
   }
@@ -104,7 +104,7 @@ export async function POST(req: Request) {
         projectZip.name.toLowerCase().endsWith(".zip");
       if (!okType) {
         return NextResponse.json(
-          { error: "Arquivo inválido — envie um .zip do projeto" },
+          { error: "Arquivo inválido, envie um .zip do projeto" },
           { status: 400 },
         );
       }
@@ -154,7 +154,7 @@ export async function POST(req: Request) {
       zip.name.toLowerCase().endsWith(".zip");
     if (!okType) {
       return NextResponse.json(
-        { error: "Arquivo inválido — envie um .zip" },
+        { error: "Arquivo inválido, envie um .zip" },
         { status: 400 },
       );
     }

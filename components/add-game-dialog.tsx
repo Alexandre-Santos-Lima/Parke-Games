@@ -168,8 +168,11 @@ export function AddGameDialog() {
         Novo jogo
       </DialogTrigger>
 
-      <DialogContent className="kid-panel bg-kid-cream text-kid-ink max-h-[90vh] gap-5 overflow-y-auto rounded-4xl p-6 sm:max-w-xl">
-        <DialogHeader className="flex-row items-center gap-3">
+      {/* Mascot/heading pinned on top, buttons pinned at the bottom, only the
+          step content scrolls. Otherwise the action button drifts off-screen on
+          a laptop, which is exactly where a kid gives up. */}
+      <DialogContent className="kid-panel bg-kid-cream text-kid-ink flex max-h-[90vh] flex-col gap-0 rounded-4xl p-0 sm:max-w-xl">
+        <DialogHeader className="shrink-0 flex-row items-center gap-3 px-6 pt-6">
           <KidMascot
             mood={step === 1 ? "happy" : step === 2 ? "focused" : "cheer"}
           />
@@ -183,164 +186,168 @@ export function AddGameDialog() {
           </div>
         </DialogHeader>
 
-        <Steps current={step} />
+        <div className="shrink-0 px-6 pt-4">
+          <Steps current={step} />
+        </div>
 
-        {step === 1 && (
-          <div className="grid gap-3 sm:grid-cols-2">
-            {KINDS.map((k) => (
-              <button
-                key={k.id}
-                type="button"
-                onClick={() => {
-                  setKind(k.id);
-                  setGameZip(null);
-                  setStep(2);
-                }}
-                className={cn(
-                  "kid-tile text-kid-ink flex flex-col items-start gap-0.5 rounded-3xl p-4 text-left",
-                  "focus-visible:outline-kid-ink focus-visible:outline-3 focus-visible:outline-offset-2",
-                  k.color,
-                )}
-              >
-                <span className="text-4xl">{k.emoji}</span>
-                <span className="mt-1 text-lg leading-tight font-extrabold">
-                  {k.title}
-                </span>
-                <span className="text-sm font-semibold opacity-70">
-                  {k.hint}
-                </span>
-              </button>
-            ))}
-          </div>
-        )}
-
-        {step === 2 && kind === "pygame-code" && (
-          <div className="grid gap-2">
-            <div className="flex items-center justify-between gap-2">
-              <Label htmlFor="code" className="text-base">
-                Cola aqui o seu código
-              </Label>
-              <button
-                type="button"
-                onClick={() => setCode(STARTER_CODE)}
-                className="text-kid-grape text-sm font-bold underline underline-offset-4"
-              >
-                ✨ usar um exemplo
-              </button>
+        <div className="grid min-h-0 flex-1 gap-4 overflow-y-auto px-6 py-4">
+          {step === 1 && (
+            <div className="grid gap-3 sm:grid-cols-2">
+              {KINDS.map((k) => (
+                <button
+                  key={k.id}
+                  type="button"
+                  onClick={() => {
+                    setKind(k.id);
+                    setGameZip(null);
+                    setStep(2);
+                  }}
+                  className={cn(
+                    "kid-tile text-kid-ink flex flex-col items-start gap-0.5 rounded-3xl p-4 text-left",
+                    "focus-visible:outline-kid-ink focus-visible:outline-3 focus-visible:outline-offset-2",
+                    k.color,
+                  )}
+                >
+                  <span className="text-4xl">{k.emoji}</span>
+                  <span className="mt-1 text-lg leading-tight font-extrabold">
+                    {k.title}
+                  </span>
+                  <span className="text-sm font-semibold opacity-70">
+                    {k.hint}
+                  </span>
+                </button>
+              ))}
             </div>
-            <Textarea
-              id="code"
-              value={code}
-              onChange={(e) => setCode(e.target.value)}
-              spellCheck={false}
-              placeholder="import pygame&#10;..."
-              className="h-56 resize-y rounded-2xl p-4 font-mono text-xs leading-relaxed"
-            />
-            <p className="text-sm font-medium opacity-70">
-              Pode colar do jeitinho que você escreveu — a gente arruma pra
-              rodar no navegador. 🪄
-            </p>
-          </div>
-        )}
+          )}
 
-        {step === 2 && (kind === "pygame-zip" || kind === "html5") && (
-          <DropZone
-            accept=".zip,application/zip,application/x-zip-compressed"
-            file={gameZip}
-            onPick={setGameZip}
-            emoji="📦"
-            label="Solta o .zip aqui"
-            hint={
-              kind === "html5"
-                ? "No microStudio: Export → HTML5"
-                : "A pasta do seu jogo, com o main.py dentro"
-            }
-          />
-        )}
-
-        {step === 2 && kind === "embed" && (
-          <div className="grid gap-2">
-            <Label htmlFor="url" className="text-base">
-              Cola o link do seu jogo
-            </Label>
-            <Input
-              id="url"
-              type="url"
-              inputMode="url"
-              value={url}
-              onChange={(e) => setUrl(e.target.value)}
-              placeholder="https://arcade.makecode.com/..."
-              className="h-14 rounded-2xl px-4 text-base"
-            />
-            <p className="text-sm font-medium opacity-70">
-              No MakeCode, clica em <strong>Share</strong> e copia o link. 🔗
-            </p>
-
-            {/* There is no way to detect multiplayer blocks from the link, so
-                the kid tells us. It turns on "Jogar com amigos" on the card. */}
-            <label className="border-kid-ink bg-kid-paper mt-2 flex cursor-pointer items-start gap-3 rounded-2xl border-3 p-4">
-              <input
-                type="checkbox"
-                checked={multiplayer}
-                onChange={(e) => setMultiplayer(e.target.checked)}
-                className="accent-kid-grape mt-0.5 size-5 shrink-0"
+          {step === 2 && kind === "pygame-code" && (
+            <div className="grid gap-2">
+              <div className="flex items-center justify-between gap-2">
+                <Label htmlFor="code" className="text-base">
+                  Cola aqui o seu código
+                </Label>
+                <button
+                  type="button"
+                  onClick={() => setCode(STARTER_CODE)}
+                  className="text-kid-grape text-sm font-bold underline underline-offset-4"
+                >
+                  ✨ usar um exemplo
+                </button>
+              </div>
+              <Textarea
+                id="code"
+                value={code}
+                onChange={(e) => setCode(e.target.value)}
+                spellCheck={false}
+                placeholder="import pygame&#10;..."
+                className="h-56 resize-y rounded-2xl p-4 font-mono text-xs leading-relaxed"
               />
-              <span>
-                <span className="block text-base font-extrabold">
-                  🎮 Meu jogo tem multiplayer
-                </span>
-                <span className="block text-sm font-semibold opacity-70">
-                  Marca aqui se usou os blocos de multiplayer. Assim os amigos
-                  podem entrar com um código (até 4 jogadores).
-                </span>
-              </span>
-            </label>
-          </div>
-        )}
+              <p className="text-sm font-medium opacity-70">
+                Pode colar do jeitinho que você escreveu, a gente arruma pra
+                rodar no navegador. 🪄
+              </p>
+            </div>
+          )}
 
-        {step === 3 && (
-          <div className="grid gap-4">
+          {step === 2 && (kind === "pygame-zip" || kind === "html5") && (
             <DropZone
-              accept="image/png,image/jpeg,image/webp,image/gif"
-              file={image}
-              onPick={pickImage}
-              preview={preview}
-              emoji="🖼️"
-              label="Escolhe uma capa"
-              hint="Uma imagem que mostre o seu jogo"
+              accept=".zip,application/zip,application/x-zip-compressed"
+              file={gameZip}
+              onPick={setGameZip}
+              emoji="📦"
+              label="Solta o .zip aqui"
+              hint={
+                kind === "html5"
+                  ? "No microStudio: Export → HTML5"
+                  : "A pasta do seu jogo, com o main.py dentro"
+              }
             />
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div className="grid gap-1.5">
-                <Label htmlFor="title" className="text-base">
-                  Nome do jogo
-                </Label>
-                <Input
-                  id="title"
-                  value={title}
-                  onChange={(e) => setTitle(e.target.value)}
-                  maxLength={120}
-                  placeholder="Nave Espacial"
-                  className="h-14 rounded-2xl px-4 text-base"
+          )}
+
+          {step === 2 && kind === "embed" && (
+            <div className="grid gap-2">
+              <Label htmlFor="url" className="text-base">
+                Cola o link do seu jogo
+              </Label>
+              <Input
+                id="url"
+                type="url"
+                inputMode="url"
+                value={url}
+                onChange={(e) => setUrl(e.target.value)}
+                placeholder="https://arcade.makecode.com/..."
+                className="h-14 rounded-2xl px-4 text-base"
+              />
+              <p className="text-sm font-medium opacity-70">
+                No MakeCode, clica em <strong>Share</strong> e copia o link. 🔗
+              </p>
+
+              {/* There is no way to detect multiplayer blocks from the link, so
+                the kid tells us. It turns on "Jogar com amigos" on the card. */}
+              <label className="border-kid-ink bg-kid-paper mt-2 flex cursor-pointer items-start gap-3 rounded-2xl border-3 p-4">
+                <input
+                  type="checkbox"
+                  checked={multiplayer}
+                  onChange={(e) => setMultiplayer(e.target.checked)}
+                  className="accent-kid-grape mt-0.5 size-5 shrink-0"
                 />
-              </div>
-              <div className="grid gap-1.5">
-                <Label htmlFor="author" className="text-base">
-                  Quem fez?
-                </Label>
-                <Input
-                  id="author"
-                  value={author}
-                  onChange={(e) => setAuthor(e.target.value)}
-                  maxLength={120}
-                  placeholder="Seu nome"
-                  className="h-14 rounded-2xl px-4 text-base"
-                />
+                <span>
+                  <span className="block text-base font-extrabold">
+                    🎮 Meu jogo tem multiplayer
+                  </span>
+                  <span className="block text-sm font-semibold opacity-70">
+                    Marca aqui se usou os blocos de multiplayer. Assim os amigos
+                    podem entrar com um código (até 4 jogadores).
+                  </span>
+                </span>
+              </label>
+            </div>
+          )}
+
+          {step === 3 && (
+            <div className="grid gap-4">
+              <DropZone
+                accept="image/png,image/jpeg,image/webp,image/gif"
+                file={image}
+                onPick={pickImage}
+                preview={preview}
+                emoji="🖼️"
+                label="Escolhe uma capa"
+                hint="Uma imagem que mostre o seu jogo"
+              />
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div className="grid gap-1.5">
+                  <Label htmlFor="title" className="text-base">
+                    Nome do jogo
+                  </Label>
+                  <Input
+                    id="title"
+                    value={title}
+                    onChange={(e) => setTitle(e.target.value)}
+                    maxLength={120}
+                    placeholder="Nave Espacial"
+                    className="h-14 rounded-2xl px-4 text-base"
+                  />
+                </div>
+                <div className="grid gap-1.5">
+                  <Label htmlFor="author" className="text-base">
+                    Quem fez?
+                  </Label>
+                  <Input
+                    id="author"
+                    value={author}
+                    onChange={(e) => setAuthor(e.target.value)}
+                    maxLength={120}
+                    placeholder="Seu nome"
+                    className="h-14 rounded-2xl px-4 text-base"
+                  />
+                </div>
               </div>
             </div>
-          </div>
-        )}
+          )}
+        </div>
 
-        <div className="flex items-center justify-between gap-3">
+        <div className="border-kid-ink/15 flex shrink-0 items-center justify-between gap-3 border-t px-6 py-4">
           {step > 1 ? (
             <button
               type="button"

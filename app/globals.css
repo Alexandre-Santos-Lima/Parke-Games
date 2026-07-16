@@ -172,9 +172,10 @@
 
 @layer utilities {
   /* Liquid glass surface — translucent, refractive, specular edges */
+  /* No `position` here: this is a paint-only utility. Setting position:relative
+     used to override Tailwind's own `fixed`/`absolute` on anything that also
+     carried .glass (the dialogs), dropping them back into normal flow. */
   .glass {
-    position: relative;
-    isolation: isolate;
     background:
       linear-gradient(
         140deg,
@@ -192,8 +193,6 @@
       inset 0 0 0 1px oklch(1 0 0 / 0.04);
   }
   .glass-strong {
-    position: relative;
-    isolation: isolate;
     background:
       linear-gradient(
         140deg,

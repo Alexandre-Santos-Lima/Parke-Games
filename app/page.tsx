@@ -35,7 +35,7 @@ export default async function HomePage() {
           </h1>
           <p className="text-muted-foreground mt-3 max-w-xl text-sm sm:text-base">
             Uma coleção de games em Pygame, microStudio, MakeCode e mais.
-            Escolha um e clique em Jogar — abre em uma nova aba.
+            Escolha um e clique em Jogar. Abre em uma nova aba.
           </p>
         </div>
 

@@ -65,7 +65,9 @@ export function OwnerPicker({
         </span>
       </p>
 
-      <ul className="max-h-44 divide-y divide-white/5 overflow-y-auto rounded-lg border border-white/10 bg-white/[0.02]">
+      {/* Short on purpose: a tall inner scroller inside a scrolling dialog
+          swallows the wheel and strands the footer. */}
+      <ul className="max-h-32 divide-y divide-white/5 overflow-y-auto overscroll-contain rounded-lg border border-white/10 bg-white/[0.02]">
         <li>
           <Option
             active={selected === null}

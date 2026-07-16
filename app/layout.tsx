@@ -27,12 +27,12 @@ const siteUrl = (
 ).replace(/\/+$/, "");
 
 const description =
-  "Jogos feitos por crianças, para crianças — publique o seu e jogue direto no navegador, sem instalar nada. Pygame, microStudio e MakeCode.";
+  "Jogos feitos por crianças, para crianças. Publique o seu e jogue direto no navegador, sem instalar nada: Pygame, microStudio e MakeCode.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Parke Games — jogos feitos por crianças, para crianças",
+    default: "Parke Games: jogos feitos por crianças, para crianças",
     template: "%s · Parke Games",
   },
   description,
@@ -83,7 +83,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: "Parke Games",
-    title: "Parke Games — jogos feitos por crianças, para crianças",
+    title: "Parke Games: jogos feitos por crianças, para crianças",
     description,
     url: siteUrl,
     locale: "pt_BR",
@@ -93,7 +93,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Parke Games — jogos feitos por crianças, para crianças",
+    title: "Parke Games: jogos feitos por crianças, para crianças",
     description,
     images: ["/brand/og.png"],
   },

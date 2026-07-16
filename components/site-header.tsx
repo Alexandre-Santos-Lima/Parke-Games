@@ -9,7 +9,7 @@ export function SiteHeader({ right }: { right?: React.ReactNode }) {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
         <Link
           href="/"
-          aria-label="Parke Games — página inicial"
+          aria-label="Parke Games, página inicial"
           className="flex min-w-0 shrink-0 items-center"
         >
           <Image

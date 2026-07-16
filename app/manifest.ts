@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Parke Games",
     short_name: "Parke",
     description:
-      "Jogos feitos por crianças, para crianças — jogue direto no navegador.",
+      "Jogos feitos por crianças, para crianças. Jogue direto no navegador.",
     start_url: "/",
     display: "standalone",
     background_color: "#000000",

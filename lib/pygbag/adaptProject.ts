@@ -386,7 +386,7 @@ export function adaptPygameProject(
   // Warn about audio codecs that often fail in the browser.
   if (Object.keys(files).some((p) => /\.(mp3|mp4|m4a|aac)$/i.test(p))) {
     warnings.push(
-      "O projeto usa áudio .mp3/.mp4 — pode não tocar no navegador (prefira .ogg/.wav).",
+      "O projeto usa áudio .mp3/.mp4, que pode não tocar no navegador (prefira .ogg/.wav).",
     );
   }
 
