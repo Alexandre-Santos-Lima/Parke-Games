@@ -1,19 +1,28 @@
 import { redirect } from "next/navigation";
-import { headers } from "next/headers";
-import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
+import { getViewer } from "@/lib/auth/session";
 import { UsersManager } from "@/components/admin/users-manager";
 
 export const dynamic = "force-dynamic";
 
 export default async function AdminUsersPage() {
-  const session = await auth.api.getSession({ headers: await headers() });
-  if (!session) redirect("/login?redirect=/admin/users");
+  const viewer = await getViewer();
+  if (!viewer) redirect("/login?redirect=/admin/users");
+  // Managing accounts is the teacher's job. Better Auth also refuses the admin
+  // endpoints for students, but never rely on the API alone to hide a page.
+  if (!viewer.isAdmin) redirect("/admin");
 
   const users = await prisma.user.findMany({
     orderBy: { createdAt: "asc" },
-    select: { id: true, name: true, email: true, role: true, createdAt: true },
+    select: {
+      id: true,
+      name: true,
+      email: true,
+      role: true,
+      createdAt: true,
+      _count: { select: { games: true } },
+    },
   });
 
-  return <UsersManager users={users} currentUserId={session.user.id} />;
+  return <UsersManager users={users} currentUserId={viewer.id} />;
 }

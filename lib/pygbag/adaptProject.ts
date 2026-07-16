@@ -300,6 +300,66 @@ export function asyncifyPyFiles(
   }
 }
 
+/**
+ * Wrap a whole module whose game loop sits at top level into `async def main()`
+ * (+ `global` for top-level names, so class methods still resolve them), inject
+ * the per-frame yield, and drive it with `asyncio.run`.
+ *
+ * Shared by the paste-code path and the project-zip path: both shapes show up
+ * in real projects, and a top-level `while True:` is the most common way a kid
+ * writes their first game.
+ */
+export function wrapModuleInAsyncMain(normalized: string): string {
+  const lines = normalized.split("\n");
+  const imports: string[] = [];
+  const bodyLines: string[] = [];
+  const globals = new Set<string>();
+
+  const collectAssign = (line: string) => {
+    const m = line.match(/^([A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)\s*=(?!=)/);
+    if (!m) return;
+    for (const n of m[1].split(",")) globals.add(n.trim());
+  };
+
+  for (const line of lines) {
+    if (/^(import\s+|from\s+\S+\s+import\s+)/.test(line)) {
+      imports.push(line);
+      continue;
+    }
+    // Top-level (no indentation) bindings become module globals.
+    if (line.length && !/^\s/.test(line)) {
+      const cls = line.match(/^class\s+([A-Za-z_]\w*)/);
+      const def = line.match(/^(?:async\s+)?def\s+([A-Za-z_]\w*)/);
+      if (cls) globals.add(cls[1]);
+      else if (def) globals.add(def[1]);
+      else collectAssign(line);
+    }
+    bodyLines.push(line);
+  }
+
+  // Build async body: shift into main(), inject yields, convert exits.
+  const out: string[] = [];
+  for (const raw of bodyLines) {
+    const line = raw.replace(/\bsys\.exit\s*\([^)]*\)/g, "return");
+    out.push(`    ${line}`);
+    if (FRAME_RE.test(line)) {
+      const indent = line.match(/^\s*/)?.[0] ?? "";
+      out.push(`    ${indent}await asyncio.sleep(0)`);
+    }
+  }
+
+  const header: string[] = [];
+  if (!imports.some((l) => /^import\s+asyncio\b/.test(l))) {
+    header.push("import asyncio");
+  }
+  header.push(...imports);
+
+  const globalDecl =
+    globals.size > 0 ? `    global ${[...globals].join(", ")}\n` : "";
+
+  return `${header.join("\n")}\n\nasync def main():\n${globalDecl}${out.join("\n")}\n\nasyncio.run(main())\n`;
+}
+
 export function adaptPygameProject(
   input: Record<string, Uint8Array>,
 ): AdaptResult {
@@ -330,12 +390,21 @@ export function adaptPygameProject(
     );
   }
 
-  // Turn the blocking loop(s) async (loop lives inside a method/function here).
-  asyncifyPyFiles(decoded, "main.py");
+  // Turn the blocking loop async. Two shapes show up in real projects and BOTH
+  // must be handled: a loop at module top level (the usual first game) and a
+  // loop inside a method/class (PyPacman-style). Handling only the second one
+  // silently shipped a game that froze the browser.
+  if (/\basyncio\.run\s*\(/.test(decoded["main.py"])) {
+    // Already async-driven: trust the author's own browser loop.
+  } else if (hasModuleLevelFrame(decoded["main.py"])) {
+    decoded["main.py"] = wrapModuleInAsyncMain(decoded["main.py"]);
+  } else {
+    asyncifyPyFiles(decoded, "main.py");
+  }
 
   if (!/asyncio\.run\s*\(/.test(decoded["main.py"])) {
     warnings.push(
-      "Não consegui identificar a chamada que inicia o jogo no main.py — pode ser necessário ajustar o loop para async manualmente.",
+      "Não consegui identificar a chamada que inicia o jogo no main.py. Pode ser necessário ajustar o loop para async manualmente.",
     );
   }
 

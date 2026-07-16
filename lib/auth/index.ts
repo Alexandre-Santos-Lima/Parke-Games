@@ -26,8 +26,9 @@ export const auth = betterAuth({
     cookieCache: { enabled: true, maxAge: 5 * 60 },
   },
   plugins: [
-    // Every account is an admin (multi-user access to the panel).
-    admin({ defaultRole: "admin", adminRoles: ["admin"] }),
+    // Students sign in as "user": they only reach their own games. Only
+    // "admin" (the teacher) gets the user-management endpoints and every game.
+    admin({ defaultRole: "user", adminRoles: ["admin"] }),
     nextCookies(), // MUST be last
   ],
 });

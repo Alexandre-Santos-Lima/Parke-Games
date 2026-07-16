@@ -4,16 +4,22 @@ import { prisma } from "@/lib/db";
 export type BootstrapResult =
   | { status: "skipped"; reason: string }
   | { status: "exists"; email: string }
+  | { status: "promoted"; email: string }
   | { status: "created"; email: string };
 
 /**
- * Create the admin account declared in ADMIN_EMAIL / ADMIN_PASSWORD.
+ * Make sure the teacher account declared in ADMIN_EMAIL / ADMIN_PASSWORD exists
+ * and holds the "admin" role.
  *
  * Public sign-up is disabled (lib/auth/index.ts), so this is the only door for
  * the first account. It writes user + credential account directly, hashing the
  * password with Better Auth's own hasher so the login flow validates it.
  *
- * Idempotent: an existing account is never touched (password included).
+ * The role check matters: the ownership migration demotes every pre-existing
+ * account to "user" (they had all been created as admins by an old default), so
+ * this is what hands the panel back to the teacher, and only to them.
+ *
+ * Idempotent: an existing account keeps its password untouched.
  */
 export async function ensureAdminUser(): Promise<BootstrapResult> {
   const email = process.env.ADMIN_EMAIL?.trim().toLowerCase();
@@ -31,7 +37,16 @@ export async function ensureAdminUser(): Promise<BootstrapResult> {
   }
 
   const existing = await prisma.user.findUnique({ where: { email } });
-  if (existing) return { status: "exists", email };
+  if (existing) {
+    if (existing.role !== "admin") {
+      await prisma.user.update({
+        where: { id: existing.id },
+        data: { role: "admin" },
+      });
+      return { status: "promoted", email };
+    }
+    return { status: "exists", email };
+  }
 
   const ctx = await auth.$context;
   const hashed = await ctx.password.hash(password);

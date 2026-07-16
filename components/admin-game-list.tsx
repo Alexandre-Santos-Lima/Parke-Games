@@ -3,32 +3,70 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { Loader2, Play, Trash2 } from "lucide-react";
+import { Loader2, Pencil, Play, Trash2, Users } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { OriginBadge } from "@/components/origin-badge";
-import type { GameCardData } from "@/components/game-card";
+import {
+  EditGameDialog,
+  type EditableGame,
+} from "@/components/edit-game-dialog";
+import type { PickableUser } from "@/components/admin/owner-picker";
 
-export function AdminGameList({ games }: { games: GameCardData[] }) {
+export function AdminGameList({
+  games,
+  showOwner = false,
+  users,
+}: {
+  games: EditableGame[];
+  showOwner?: boolean;
+  /** Only the teacher gets this, enabling the "give to a student" picker. */
+  users?: PickableUser[];
+}) {
+  const [editing, setEditing] = useState<EditableGame | null>(null);
+
   if (games.length === 0) {
     return (
       <div className="border-border/60 text-muted-foreground rounded-xl border border-dashed py-16 text-center">
-        Nenhum jogo cadastrado. Clique em{" "}
-        <span className="text-foreground font-medium">Adicionar Game</span>.
+        Nenhum jogo ainda. Clique em{" "}
+        <span className="text-foreground font-medium">Novo jogo</span> para
+        publicar o primeiro.
       </div>
     );
   }
 
   return (
-    <ul className="glass divide-y divide-white/10 overflow-hidden rounded-2xl">
-      {games.map((game) => (
-        <GameRow key={game.id} game={game} />
-      ))}
-    </ul>
+    <>
+      <ul className="glass divide-y divide-white/10 overflow-hidden rounded-2xl">
+        {games.map((game) => (
+          <GameRow
+            key={game.id}
+            game={game}
+            showOwner={showOwner}
+            onEdit={() => setEditing(game)}
+          />
+        ))}
+      </ul>
+
+      <EditGameDialog
+        game={editing}
+        open={!!editing}
+        onOpenChange={(v) => !v && setEditing(null)}
+        users={users}
+      />
+    </>
   );
 }
 
-function GameRow({ game }: { game: GameCardData }) {
+function GameRow({
+  game,
+  showOwner,
+  onEdit,
+}: {
+  game: EditableGame;
+  showOwner: boolean;
+  onEdit: () => void;
+}) {
   const router = useRouter();
   const [deleting, setDeleting] = useState(false);
 
@@ -63,13 +101,21 @@ function GameRow({ game }: { game: GameCardData }) {
         </p>
         <div className="mt-0.5 flex items-center gap-2">
           <p className="text-muted-foreground truncate text-sm">
-            {game.author}
+            {showOwner && game.owner?.name
+              ? `${game.author} · ${game.owner.name}`
+              : game.author}
           </p>
           <OriginBadge
             type={game.type}
             embedUrl={game.embedUrl}
             className="shrink-0"
           />
+          {game.multiplayer && (
+            <span className="text-primary bg-primary/15 flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase">
+              <Users className="size-3" />
+              multi
+            </span>
+          )}
         </div>
       </div>
       <Button
@@ -87,10 +133,19 @@ function GameRow({ game }: { game: GameCardData }) {
       <Button
         variant="ghost"
         size="icon"
+        onClick={onEdit}
+        aria-label={`Editar ${game.title}`}
+        className="text-muted-foreground hover:text-foreground shrink-0"
+      >
+        <Pencil className="size-4" />
+      </Button>
+      <Button
+        variant="ghost"
+        size="icon"
         onClick={onDelete}
         disabled={deleting}
         aria-label={`Excluir ${game.title}`}
-        className="text-muted-foreground hover:text-destructive"
+        className="text-muted-foreground hover:text-destructive shrink-0"
       >
         {deleting ? (
           <Loader2 className="size-4 animate-spin" />

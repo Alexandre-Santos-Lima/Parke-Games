@@ -63,9 +63,11 @@ async def custom_site():
         # but we need to fill __file__ that is not yet set
         __import__(__name__).__file__ = main
 
-        # now make a prompt. ASCII-only escape (▶ = play triangle) so the
-        # text renders correctly even if the browser guesses the wrong charset.
-        msg  = chr(0x25B6) + "  Jogar!"
+        # Pygbag's Python->DOM bridge mangles non-ASCII (UTF-8 read as Latin-1),
+        # so the label MUST stay pure ASCII. The play glyph is drawn by CSS
+        # (#infobox.ready::before) where it renders correctly.
+        msg  = "JOGAR!"
+        platform.window.infobox.className = "ready"
         platform.window.infobox.innerText = msg
         print("\n"*4, f"    * Waiting for media user engagement. {msg} *" , "\n"*4)
 
@@ -90,6 +92,7 @@ async def custom_site():
         _tb = traceback.format_exc()
         print(_tb)
         _box = platform.window.infobox
+        _box.className = ""
         _box.style.display = "block"
         _box.style.animation = "none"
         _box.style.background = "#7f1d1d"
@@ -260,6 +263,14 @@ function show_infobox() {
             animation: kid-bob 1.6s ease-in-out infinite;
         }
         #infobox:hover { filter: brightness(1.05); }
+        /* Play glyph via CSS escape — renders correctly (the Python bridge
+           can't be trusted with non-ASCII). Only in the "JOGAR!" state. */
+        #infobox.ready::before {
+            content: "\25B6";
+            margin-right: 12px;
+            font-size: .82em;
+            vertical-align: middle;
+        }
         @keyframes kid-bob {
             0%, 100% { transform: translateY(0); box-shadow: 0 8px 0 0 var(--kid-ink); }
             50% { transform: translateY(-4px); box-shadow: 0 12px 0 0 var(--kid-ink); }

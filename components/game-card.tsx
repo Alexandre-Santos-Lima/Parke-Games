@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { Play, User } from "lucide-react";
+import { Play, User, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { OriginBadge } from "@/components/origin-badge";
+import { multiplayerHostUrl } from "@/lib/games/embed";
 
 export type GameCardData = {
   id: string;
@@ -13,9 +14,12 @@ export type GameCardData = {
   playUrl: string;
   type: string;
   embedUrl: string | null;
+  multiplayer?: boolean;
 };
 
 export function GameCard({ game }: { game: GameCardData }) {
+  const coop = game.multiplayer ? multiplayerHostUrl(game.embedUrl) : null;
+
   return (
     <Card className="glass glass-hover group overflow-hidden border-0 pt-0 transition-transform duration-200 hover:-translate-y-1">
       <div className="bg-muted relative aspect-video overflow-hidden">
@@ -41,20 +45,36 @@ export function GameCard({ game }: { game: GameCardData }) {
             <span className="truncate">{game.author}</span>
           </p>
         </div>
-        <Button
-          className="mt-auto w-full"
-          nativeButton={false}
-          render={
-            <Link
-              href={game.playUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            />
-          }
-        >
-          <Play className="size-4 fill-current" />
-          Jogar
-        </Button>
+        <div className="mt-auto grid gap-2">
+          <Button
+            className="w-full"
+            nativeButton={false}
+            render={
+              <Link
+                href={game.playUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              />
+            }
+          >
+            <Play className="size-4 fill-current" />
+            Jogar
+          </Button>
+          {/* Opens a MakeCode session that hands out a join code for friends. */}
+          {coop && (
+            <Button
+              variant="outline"
+              className="w-full"
+              nativeButton={false}
+              render={
+                <Link href={coop} target="_blank" rel="noopener noreferrer" />
+              }
+            >
+              <Users className="size-4" />
+              Jogar com amigos
+            </Button>
+          )}
+        </div>
       </div>
     </Card>
   );

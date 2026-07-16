@@ -80,6 +80,7 @@ export function AddGameDialog() {
   const [code, setCode] = useState("");
   const [gameZip, setGameZip] = useState<File | null>(null);
   const [url, setUrl] = useState("");
+  const [multiplayer, setMultiplayer] = useState(false);
 
   const [image, setImage] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
@@ -92,6 +93,7 @@ export function AddGameDialog() {
     setCode("");
     setGameZip(null);
     setUrl("");
+    setMultiplayer(false);
     setImage(null);
     if (preview) URL.revokeObjectURL(preview);
     setPreview(null);
@@ -126,7 +128,10 @@ export function AddGameDialog() {
     if (kind === "pygame-code") data.set("code", code);
     if (kind === "pygame-zip") data.set("projectZip", gameZip!);
     if (kind === "html5") data.set("zip", gameZip!);
-    if (kind === "embed") data.set("url", url.trim());
+    if (kind === "embed") {
+      data.set("url", url.trim());
+      if (multiplayer) data.set("multiplayer", "on");
+    }
 
     try {
       const res = await fetch("/api/games", { method: "POST", body: data });
@@ -270,6 +275,26 @@ export function AddGameDialog() {
             <p className="text-sm font-medium opacity-70">
               No MakeCode, clica em <strong>Share</strong> e copia o link. 🔗
             </p>
+
+            {/* There is no way to detect multiplayer blocks from the link, so
+                the kid tells us. It turns on "Jogar com amigos" on the card. */}
+            <label className="border-kid-ink bg-kid-paper mt-2 flex cursor-pointer items-start gap-3 rounded-2xl border-3 p-4">
+              <input
+                type="checkbox"
+                checked={multiplayer}
+                onChange={(e) => setMultiplayer(e.target.checked)}
+                className="accent-kid-grape mt-0.5 size-5 shrink-0"
+              />
+              <span>
+                <span className="block text-base font-extrabold">
+                  🎮 Meu jogo tem multiplayer
+                </span>
+                <span className="block text-sm font-semibold opacity-70">
+                  Marca aqui se usou os blocos de multiplayer. Assim os amigos
+                  podem entrar com um código (até 4 jogadores).
+                </span>
+              </span>
+            </label>
           </div>
         )}
 

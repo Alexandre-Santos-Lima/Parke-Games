@@ -41,12 +41,43 @@ export function resolveEmbedUrl(input: string): string {
   return u.toString();
 }
 
-function isMakeCode(url: string): boolean {
+export function isMakeCode(url: string): boolean {
   try {
     return new URL(url).hostname.toLowerCase().endsWith("makecode.com");
   } catch {
     return false;
   }
+}
+
+/**
+ * The MakeCode share id inside a game URL, either from `?id=<id>` (our resolved
+ * `---run` link) or from the first path segment of a raw share link.
+ */
+export function makeCodeShareId(url: string): string | null {
+  try {
+    const u = new URL(url);
+    if (!u.hostname.toLowerCase().endsWith("makecode.com")) return null;
+    const fromQuery = u.searchParams.get("id");
+    if (fromQuery) return fromQuery;
+    const seg = u.pathname.split("/").filter(Boolean)[0];
+    return seg && !seg.startsWith("---") ? seg : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * URL that opens a MakeCode multiplayer session hosting this game. The host
+ * gets a 6-digit code; friends join at aka.ms/a9 (up to 4 players).
+ * Returns null when the game is not a MakeCode share link.
+ * See https://arcade.makecode.com/multiplayer
+ */
+export function multiplayerHostUrl(embedUrl: string | null): string | null {
+  if (!embedUrl) return null;
+  const id = makeCodeShareId(embedUrl);
+  return id
+    ? `https://arcade.makecode.com/--multiplayer?host=${encodeURIComponent(id)}`
+    : null;
 }
 
 /**

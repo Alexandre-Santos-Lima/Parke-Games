@@ -17,6 +17,7 @@ export default async function HomePage() {
       entry: true,
       type: true,
       embedUrl: true,
+      multiplayer: true,
     },
   });
   const games = rows.map((g) => ({ ...g, playUrl: playUrl(g.id, g.entry) }));

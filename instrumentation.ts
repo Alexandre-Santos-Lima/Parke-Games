@@ -24,11 +24,14 @@ export async function register() {
       case "created":
         console.log(`[bootstrap] admin criado: ${result.email}`);
         break;
+      case "promoted":
+        console.log(`[bootstrap] admin restaurado: ${result.email}`);
+        break;
       case "exists":
         console.log(`[bootstrap] admin já existe: ${result.email}`);
         break;
       case "skipped":
-        console.warn(`[bootstrap] admin não criado — ${result.reason}`);
+        console.warn(`[bootstrap] admin não criado (${result.reason})`);
         break;
     }
   } catch (err) {

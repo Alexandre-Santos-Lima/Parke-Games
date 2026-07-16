@@ -44,6 +44,7 @@ export function UserDialog({
     const name = String(fd.get("name") ?? "");
     const email = String(fd.get("email") ?? "");
     const password = String(fd.get("password") ?? "");
+    const role = fd.get("role") === "admin" ? "admin" : "user";
 
     setPending(true);
     try {
@@ -53,6 +54,13 @@ export function UserDialog({
           data: { name, email },
         });
         if (error) throw new Error(error.message || "Falha ao atualizar");
+        if (role !== user.role) {
+          const { error: rErr } = await authClient.admin.setRole({
+            userId: user.id,
+            role,
+          });
+          if (rErr) throw new Error(rErr.message || "Falha ao trocar o papel");
+        }
         if (password.trim()) {
           const { error: pErr } = await authClient.admin.setUserPassword({
             userId: user.id,
@@ -66,7 +74,7 @@ export function UserDialog({
           name,
           email,
           password,
-          role: "admin",
+          role,
         });
         if (error) throw new Error(error.message || "Falha ao criar usuário");
         toast.success("Usuário criado");
@@ -120,6 +128,20 @@ export function UserDialog({
               required
               autoComplete="off"
             />
+          </div>
+          <div className="grid gap-2">
+            <Label htmlFor="u-role">Tipo de acesso</Label>
+            <select
+              id="u-role"
+              name="role"
+              defaultValue={user?.role === "admin" ? "admin" : "user"}
+              className="border-input bg-background focus-visible:ring-ring h-9 rounded-md border px-3 text-sm focus-visible:ring-2 focus-visible:outline-none"
+            >
+              <option value="user">Aluno (só os jogos dele)</option>
+              <option value="admin">
+                Professor (todos os jogos e acessos)
+              </option>
+            </select>
           </div>
           <div className="grid gap-2">
             <Label htmlFor="u-pass">

@@ -15,18 +15,24 @@ datasource db {
 // ─────────────────────────────────────────────────────────────
 
 model Game {
-  id        String   @id @default(cuid())
-  title     String
-  author    String
-  imageUrl  String // path under /uploads/... served statically
-  type      String   @default("pygame") // "pygame" | "html5" | "embed"
-  code      String? // raw pygame source (type = pygame)
-  embedUrl  String? // external game URL (type = embed)
-  entry     String   @default("index.html") // play entry, relative to /games/<id>/
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id          String   @id @default(cuid())
+  title       String
+  author      String
+  imageUrl    String // public URL of the cover in object storage
+  type        String   @default("pygame") // "pygame" | "html5" | "embed"
+  code        String? // raw pygame source (type = pygame)
+  embedUrl    String? // external game URL (type = embed)
+  entry       String   @default("index.html") // play entry, relative to games/<id>/
+  multiplayer Boolean  @default(false) // MakeCode games hosted for up to 4 players
+  // Who published it. Null = legacy row from before ownership existed; those
+  // are only reachable by admins. Kids only ever see their own games.
+  ownerId     String?
+  owner       User?    @relation(fields: [ownerId], references: [id], onDelete: SetNull)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 
   @@index([createdAt])
+  @@index([ownerId])
 }
 
 // ─────────────────────────────────────────────────────────────
@@ -39,7 +45,11 @@ model User {
   email         String    @unique
   emailVerified Boolean   @default(false)
   image         String?
-  role          String    @default("admin") // admin plugin
+  // "user" = aluno (only their own games) | "admin" = professor (everything).
+  // The default MUST stay "user": Better Auth's admin plugin grants the user
+  // management endpoints based on this, so defaulting to admin would hand the
+  // whole panel to every kid.
+  role          String    @default("user")
   banned        Boolean   @default(false)
   banReason     String?
   banExpires    DateTime?
@@ -47,6 +57,7 @@ model User {
   updatedAt     DateTime  @updatedAt
   sessions      Session[]
   accounts      Account[]
+  games         Game[]
 
   @@map("user")
 }

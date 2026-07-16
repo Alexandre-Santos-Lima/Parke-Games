@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
-import { headers } from "next/headers";
-import { auth } from "@/lib/auth";
+import { getViewer } from "@/lib/auth/session";
 import { prisma } from "@/lib/db";
 import {
   codeSchema,
@@ -44,10 +43,11 @@ export async function GET() {
   return NextResponse.json(games);
 }
 
-// Admin only: create a game (pygame code OR html5 zip) via multipart form.
+// Signed-in users: publish a game. It is stamped with the author's id so only
+// they (and the teacher) can change or remove it later.
 export async function POST(req: Request) {
-  const session = await auth.api.getSession({ headers: await headers() });
-  if (!session) {
+  const viewer = await getViewer();
+  if (!viewer) {
     return NextResponse.json({ error: "Não autenticado" }, { status: 401 });
   }
 
@@ -170,7 +170,15 @@ export async function POST(req: Request) {
   // Persist: image, row, then the play bundle. Roll back on bundle failure.
   const imageUrl = await saveImage(image);
   const game = await prisma.game.create({
-    data: { ...base.data, type, code, embedUrl, imageUrl },
+    data: {
+      ...base.data,
+      type,
+      code,
+      embedUrl,
+      imageUrl,
+      multiplayer: type === "embed" && form.get("multiplayer") === "on",
+      ownerId: viewer.id,
+    },
   });
 
   let warnings: string[] = [];
